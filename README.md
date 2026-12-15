@@ -1,0 +1,31 @@
+# Accounting, 3PL Freight & Shortage Reconciliation Templates (`.xlsx`)
+
+Free, zero-macro Excel (`.xlsx`) workbooks for testing repeatable tie-outs across two-factor authentication (2FA) vendor portals, 3PL freight bills, and retailer shortage claims.
+
+> **Synthetic Sample Data Notice:** Every vendor name, invoice number, shipment ID, PO reference, and dollar amount in these workbooks is **synthetic illustrative data** created for reproducible verification. None of these files contain customer records.
+
+- **Try Live in Browser (No Install / No Login):** [https://play.dutifly.com/](https://play.dutifly.com/)
+- **Desktop App (macOS & Windows, $20 free trial credit, no card):** [https://www.dutifly.com/en](https://www.dutifly.com/en)
+
+---
+
+## Included Workbooks
+
+| Workbook | Target Workflow | Formula & Exception Rules Included | Step-by-Step Guide |
+| :--- | :--- | :--- | :--- |
+| [`workbooks/AP-2FA-Portal-Invoice-Tie-Out.xlsx`](./workbooks/AP-2FA-Portal-Invoice-Tie-Out.xlsx) | Weekly AP open-bills ledger vs. 2FA supplier / freight billing portal | Flags missing invoices (`INV-4022`), variances over `$50` (`INV-4021` `+$1,420`), minor wire/handling fees (`+$35`), and due-date mismatches (`INV-3086`) | [Reconcile 2FA Supplier & Freight Portals Against Excel](https://www.dutifly.com/en/blog/reconcile-2fa-supplier-freight-portals-excel) |
+| [`workbooks/3PL-Freight-DIM-Weight-Audit.xlsx`](./workbooks/3PL-Freight-DIM-Weight-Audit.xlsx) | Weekly 3PL fulfillment bill vs. contract dimensional weight & accessorial terms | Computes `MAX(Actual, ROUNDUP((L*W*H)/Divisor, 0))` to flag wrong DIM divisors (`139` vs. `166`), scan-dimension jumps, and residential surcharges on commercial docks | [3PL Invoice Audits & Shortage Claims With Pre-Submit Replay](https://www.dutifly.com/en/blog/amazon-shortage-claims-3pl-invoice-audits-replay) |
+| [`workbooks/Vendor-Central-Shortage-Claim-Checklist.xlsx`](./workbooks/Vendor-Central-Shortage-Claim-Checklist.xlsx) | Pre-submit staging for retailer / Amazon Vendor Central shortage disputes | Separates ready-to-draft POs from 3 hold conditions: cartons-vs-units ambiguity, missing signed BOL PDF, and wrong-PO PDF attachment | [Pre-Submit Verification With Execution Replay](https://www.dutifly.com/en/blog/amazon-shortage-claims-3pl-invoice-audits-replay) |
+
+---
+
+## Recommended Verification Pattern (Read-Only First)
+
+1. **Start read-only.** Connect one portal you check every week inside an isolated local work browser. Leave portal records and your original workbook unchanged; write flagged rows to an output tab or review copy.
+2. **Verify source rows offline before booking adjustments.** In Dutifly's offline **Execution Replay**, compare the captured portal row side-by-side with the before-and-after Excel cell values without reloading the live portal.
+3. **Keep final `Submit` human-controlled.** For dispute or claim forms, pause on the review screen before `Submit` and check four items: PO/invoice match, units vs. cartons basis, carrier delivery date, and attached PDF header.
+4. **Domain caveat on 3PL & shortage audits:** A difference between actual weight and billed weight is a flag for human review alongside your contract rate card, cubic thresholds, and rounding rules—not automatic proof of overbilling. Similarly, a signed Bill of Lading documents carrier carton handoff and does not by itself guarantee SKU-level claim approval.
+
+## License
+
+MIT — free to copy, adapt, and use in internal finance, bookkeeping, CAS, and operations workflows.
