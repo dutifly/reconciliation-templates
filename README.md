@@ -29,3 +29,24 @@ Free, zero-macro Excel (`.xlsx`) workbooks for testing repeatable tie-outs acros
 ## License
 
 MIT — free to copy, adapt, and use in internal finance, bookkeeping, CAS, and operations workflows.
+
+---
+
+## Practical Reconciliation & Desktop AI Verification Guides
+
+| Guide (Markdown Mirror) | Canonical Article |
+| :--- | :--- |
+| [With ChatGPT Work and Claude Cowork Here, Why Build Dutifly Around Execution Replay?](./guides/gpt-work-claude-cowork-vs-execution-replay.md) | [dutifly.com](https://www.dutifly.com/en/blog/gpt-work-claude-cowork-vs-execution-replay) |
+| [With ChatGPT Skydive and Browser Use, Does Turning Websites Into a CLI Still Matter?](./guides/why-turning-websites-into-cli-still-matters.md) | [dutifly.com](https://www.dutifly.com/en/blog/why-turning-websites-into-cli-still-matters) |
+| [ChatGPT Skydive Is Faster. Can You Hand It Your Weekly Work?](./guides/chatgpt-skydive-vs-execution-replay-excel-reconciliation.md) | [dutifly.com](https://www.dutifly.com/en/blog/chatgpt-skydive-vs-execution-replay-excel-reconciliation) |
+| [When a Work Website Has No API: Website-to-CLI Actions vs. Desktop RPA and Screen-Clicking AI](./guides/no-api-portals-learned-actions-vs-rpa-and-screen-clicking.md) | [dutifly.com](https://www.dutifly.com/en/blog/no-api-portals-learned-actions-vs-rpa-and-screen-clicking) |
+| [How to Check What AI Read, Changed, and Drafted With Execution Replay](./guides/execution-replay-verify-ai-work-without-watching-screen.md) | [dutifly.com](https://www.dutifly.com/en/blog/execution-replay-verify-ai-work-without-watching-screen) |
+| [Try Dutifly in Your Browser Before Installing It: A Live Workspace Tour](./guides/try-dutifly-playground-in-your-browser.md) | [dutifly.com](https://www.dutifly.com/en/blog/try-dutifly-playground-in-your-browser) |
+| [Line-by-Line Amazon Shortage Claims & 3PL Invoice Audits: Pre-Submit Verification With Execution Replay](./guides/amazon-shortage-claims-3pl-invoice-audits-replay.md) | [dutifly.com](https://www.dutifly.com/en/blog/amazon-shortage-claims-3pl-invoice-audits-replay) |
+| [How to Reconcile High-Volume 2FA Supplier & Freight Portals Against Excel Without Cloud Scrapers Breaking](./guides/reconcile-2fa-supplier-freight-portals-excel.md) | [dutifly.com](https://www.dutifly.com/en/blog/reconcile-2fa-supplier-freight-portals-excel) |
+| [When a Desktop AI Uses Your Local Files and Browser, What Data Reaches the Cloud?](./guides/local-files-and-cloud-models-what-leaves-your-computer.md) | [dutifly.com](https://www.dutifly.com/en/blog/local-files-and-cloud-models-what-leaves-your-computer) |
+| [Getting It Right Once Is a Start. What About Next Time?](./guides/reusable-workflows-agent-consistency.md) | [dutifly.com](https://www.dutifly.com/en/blog/reusable-workflows-agent-consistency) |
+| [Handling Address Changes and Support Emails Across Gmail, Shopify, and ShipStation](./guides/customer-emails-shipping-changes-across-four-apps.md) | [dutifly.com](https://www.dutifly.com/en/blog/customer-emails-shipping-changes-across-four-apps) |
+| [Stop Re-Explaining Rules in Every Chat: Save Recurring Web Work as a No-Code Workflow](./guides/turn-recurring-web-work-into-reusable-workflows.md) | [dutifly.com](https://www.dutifly.com/en/blog/turn-recurring-web-work-into-reusable-workflows) |
+| [Three ways to try Dutifly with invoices, freight bills, and shortage claims](./guides/repeat-website-work-dutifly.md) | [dutifly.com](https://www.dutifly.com/en/blog/repeat-website-work-dutifly) |
+| [What is Dutifly? How to check AI work with Execution Replay](./guides/what-is-dutifly.md) | [dutifly.com](https://www.dutifly.com/en/blog/what-is-dutifly) |
