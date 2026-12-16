@@ -1,8 +1,11 @@
-# Getting It Right Once Is a Start. What About Next Time?
-
-> **Canonical Guide:** [https://www.dutifly.com/en/blog/reusable-workflows-agent-consistency](https://www.dutifly.com/en/blog/reusable-workflows-agent-consistency)  
-> **Live Browser Sandbox:** [https://play.dutifly.com/](https://play.dutifly.com/)
-
+---
+title: "Getting It Right Once Is a Start. What About Next Time?"
+published: false
+description: "Reusable workflows keep the steps, decision rules and delivery checks that worked. A consistency study across 22 selected Toolathlon tasks."
+tags: ai, benchmarks, automation, agents
+canonical_url: https://www.dutifly.com/en/blog/reusable-workflows-agent-consistency
+cover_image: https://www.dutifly.com/images/blog/reusable-workflows-agent-consistency/cover-en.png
+---
 **Summary:** Repeat work needs consistent delivery. Dutifly records task requirements in reusable workflows so each execution has a shared reference. Across 22 selected unstable tasks, the number passing all three rounds increased from 8 with Toolathlon Agent to 22 with Dutifly Agent. These results apply to the selected tasks and the workflow-reuse protocol described here.
 
 ---

@@ -1,8 +1,11 @@
-# How to Check What AI Read, Changed, and Drafted With Execution Replay
-
-> **Canonical Guide:** [https://www.dutifly.com/en/blog/execution-replay-verify-ai-work-without-watching-screen](https://www.dutifly.com/en/blog/execution-replay-verify-ai-work-without-watching-screen)  
-> **Live Browser Sandbox:** [https://play.dutifly.com/](https://play.dutifly.com/)
-
+---
+title: "How to Check What AI Read, Changed, and Drafted With Execution Replay"
+published: false
+description: "Checking twenty records across websites and local files takes minutes; verifying which row the AI read, which spreadsheet cells changed, and what sits in a draft form without watching the screen for ten minutes is where Execution Replay helps."
+tags: ai, automation, productivity, testing
+canonical_url: https://www.dutifly.com/en/blog/execution-replay-verify-ai-work-without-watching-screen
+cover_image: https://www.dutifly.com/images/blog/execution-replay-verify-ai-work-without-watching-screen/cover-en.png
+---
 **Direct Summary:** Suppose a supplier updates a charge after your morning check. Open that run in Dutifly's Execution Replay to see the amount the portal showed at the time. If the task edited Excel, you can compare the old and new cell values. If you asked Dutifly to stop before Submit, you can inspect the draft. Opening the replay reads local snapshots without reloading the site, calling a model API, or submitting the form.
 
 ---

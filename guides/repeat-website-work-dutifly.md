@@ -1,8 +1,11 @@
-# Three ways to try Dutifly with invoices, freight bills, and shortage claims
-
-> **Canonical Guide:** [https://www.dutifly.com/en/blog/repeat-website-work-dutifly](https://www.dutifly.com/en/blog/repeat-website-work-dutifly)  
-> **Live Browser Sandbox:** [https://play.dutifly.com/](https://play.dutifly.com/)
-
+---
+title: "Three ways to try Dutifly with invoices, freight bills, and shortage claims"
+published: false
+description: "Try a read-only supplier invoice check, audit 3PL freight charges in Excel, and prepare a shortage claim with a signed PDF. Verify each in Execution Replay."
+tags: automation, excel, productivity, ai
+canonical_url: https://www.dutifly.com/en/blog/repeat-website-work-dutifly
+cover_image: https://www.dutifly.com/images/blog/repeat-website-work-dutifly/cover-en.png
+---
 **Summary:** Start with a read-only supplier check. Then try writing exceptions to a local workbook or preparing a claim that stops before Submit. Each example includes an instruction and a way to check the result.
 
 ---

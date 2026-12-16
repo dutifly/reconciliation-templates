@@ -1,8 +1,11 @@
-# What is Dutifly? How to check AI work with Execution Replay
-
-> **Canonical Guide:** [https://www.dutifly.com/en/blog/what-is-dutifly](https://www.dutifly.com/en/blog/what-is-dutifly)  
-> **Live Browser Sandbox:** [https://play.dutifly.com/](https://play.dutifly.com/)
-
+---
+title: "What is Dutifly? How to check AI work with Execution Replay"
+published: false
+description: "Dutifly checks portal records against local Excel files and PDFs. See which rows the AI read, which cells changed, and where a draft paused before Submit."
+tags: ai, desktop, automation, productivity
+canonical_url: https://www.dutifly.com/en/blog/what-is-dutifly
+cover_image: https://www.dutifly.com/images/blog/what-is-dutifly/cover-en.png
+---
 **Summary:** Dutifly is a desktop AI app for macOS and Windows. It compares records from work websites with files on your computer. Execution Replay keeps a local record of what the AI saw and changed.
 
 ---

@@ -1,8 +1,11 @@
-# Handling Address Changes and Support Emails Across Gmail, Shopify, and ShipStation
-
-> **Canonical Guide:** [https://www.dutifly.com/en/blog/customer-emails-shipping-changes-across-four-apps](https://www.dutifly.com/en/blog/customer-emails-shipping-changes-across-four-apps)  
-> **Live Browser Sandbox:** [https://play.dutifly.com/](https://play.dutifly.com/)
-
+---
+title: "Handling Address Changes and Support Emails Across Gmail, Shopify, and ShipStation"
+published: false
+description: "Before telling a customer you updated their shipping address or processed a return, you have to check fulfillment, printed labels, and warehouse logs. Here is how to run that check and draft replies safely."
+tags: ecommerce, automation, ai, customersupport
+canonical_url: https://www.dutifly.com/en/blog/customer-emails-shipping-changes-across-four-apps
+cover_image: https://www.dutifly.com/images/blog/customer-emails-shipping-changes-across-four-apps/cover-en.png
+---
 **Direct Summary:** Before confirming a shipping address change or return follow-up in Gmail, check the order's fulfillment status in Shopify, verify whether a carrier label already exists in ShipStation, and review support or warehouse rows in Google Sheets. Dutifly can gather those records inside its built-in work browser, flag orders that already have labels or conflicting quantities, save a Gmail reply draft without sending it, and let you review the captured records in Execution Replay.
 
 ---
@@ -77,6 +80,12 @@ No API development is required. You sign into each site inside Dutifly's built-i
 ### Can our support team test this workflow without connecting live customer data?
 
 Yes. The shared public demo at play.dutifly.com includes simulated Gmail threads, Shopify orders, ShipStation labels, and the Returns & Support spreadsheet for the fictional Pine & Trail store. Keep real customer information out of the shared demo.
+
+---
+
+> **Try It Yourself (Zero Install / Free Browser Tools)**
+> - **Free Shopify Inventory CSV Checker:** [Validate Shopify "All States" & On Hand (New) CSVs](https://www.dutifly.com/tools/shopify-inventory-csv-checker) *(0 bytes uploaded)*
+> - **Live Browser Sandbox:** [Test Inbox-to-Shipping Checks at play.dutifly.com](https://play.dutifly.com/) *(sample store data, no login)*
 
 ---
 

@@ -1,8 +1,11 @@
-# How to Reconcile High-Volume 2FA Supplier & Freight Portals Against Excel Without Cloud Scrapers Breaking
-
-> **Canonical Guide:** [https://www.dutifly.com/en/blog/reconcile-2fa-supplier-freight-portals-excel](https://www.dutifly.com/en/blog/reconcile-2fa-supplier-freight-portals-excel)  
-> **Live Browser Sandbox:** [https://play.dutifly.com/](https://play.dutifly.com/)
-
+---
+title: "How to Reconcile High-Volume 2FA Supplier & Freight Portals Against Excel Without Cloud Scrapers Breaking"
+published: false
+description: "Why cloud scrapers fail on 2FA vendor billing portals, and how bookkeepers run repeatable local Excel tie-outs backed by offline Execution Replay."
+tags: automation, excel, security, productivity
+canonical_url: https://www.dutifly.com/en/blog/reconcile-2fa-supplier-freight-portals-excel
+cover_image: https://www.dutifly.com/images/blog/reconcile-2fa-supplier-freight-portals-excel/cover-en.png
+---
 **Summary:** Bank feeds and accounting connectors handle clean channels, but regional suppliers, freight carriers, and utility portals still hide invoices behind 2FA logins with no API. Connecting one high-volume portal inside a local work browser and reviewing results in offline Execution Replay lets bookkeepers audit dozens of invoices against Excel in seconds.
 
 ---
@@ -53,6 +56,8 @@ Dutifly saves those steps, thresholds, and delivery checks locally so next month
 ---
 
 > **Try It Yourself (Zero Install / Free Templates)**
+> - **Free 3-Way Match Checker:** [Compare POs, Goods Receipts & Vendor Bills in Your Browser](https://www.dutifly.com/tools/3-way-match-checker) *(partial deliveries & duplicate bills, 0 bytes uploaded)*
+> - **Free QuickBooks Bank CSV Checker:** [Compare Bank/Card CSV vs. QuickBooks Register](https://www.dutifly.com/tools/quickbooks-bank-reconciliation-checker) *(0 bytes uploaded)*
 > - **Live Browser Sandbox:** [Open Live Sandbox (play.dutifly.com)](https://play.dutifly.com/) *(simulated sample data, no login)*
 > - **Free Excel Workbook:** [Download AP Tie-Out Sample (.xlsx)](https://www.dutifly.com/templates/AP-2FA-Portal-Invoice-Tie-Out.xlsx) *(no email gate)*
 > - **Desktop App (macOS & Windows):** [Download Dutifly ($20 free trial credit, no card)](https://www.dutifly.com/en#start)

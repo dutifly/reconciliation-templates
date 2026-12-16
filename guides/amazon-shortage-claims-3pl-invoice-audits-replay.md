@@ -1,8 +1,11 @@
-# Line-by-Line Amazon Shortage Claims & 3PL Invoice Audits: Pre-Submit Verification With Execution Replay
-
-> **Canonical Guide:** [https://www.dutifly.com/en/blog/amazon-shortage-claims-3pl-invoice-audits-replay](https://www.dutifly.com/en/blog/amazon-shortage-claims-3pl-invoice-audits-replay)  
-> **Live Browser Sandbox:** [https://play.dutifly.com/](https://play.dutifly.com/)
-
+---
+title: "Line-by-Line Amazon Shortage Claims & 3PL Invoice Audits: Pre-Submit Verification With Execution Replay"
+published: false
+description: "How US e-commerce ops and finance teams cross-check 3PL freight bills, prepare shortage claims in Amazon Vendor Central, and review the saved drafts offline before submission."
+tags: ecommerce, automation, excel, ai
+canonical_url: https://www.dutifly.com/en/blog/amazon-shortage-claims-3pl-invoice-audits-replay
+cover_image: https://www.dutifly.com/images/blog/amazon-shortage-claims-3pl-invoice-audits-replay/cover-en.png
+---
 **Summary:** 3PL freight overcharges and retailer shortage deductions eat directly into contribution margin, yet filing line-by-line disputes across portals, Excel sheets, and signed BOL PDFs is slow and high-stakes. Dutifly fills each claim draft from your local records, pauses before Submit, and saves an offline Execution Replay so operators can verify every field first.
 
 ---
@@ -51,6 +54,8 @@ Once your review cadence is working on one portal, save the workflow locally so 
 ---
 
 > **Try It Yourself (Zero Install / Free Templates)**
+> - **Free 3PL DIM & Surcharge Calculator:** [Audit 139 vs. 166 DIM Divisors & Girth Cliffs](https://www.dutifly.com/tools/freight-dim-weight-surcharge-checker) *(no CSV or login, 0 bytes uploaded)*
+> - **Free FBA Inbound & Ledger Checker:** [Compare FBA Shipments vs. Inventory Ledger Detailed View](https://www.dutifly.com/tools/fba-inbound-discrepancy-checker) *(0% fee, 0 bytes uploaded)*
 > - **Live Browser Sandbox:** [Open Live Sandbox (play.dutifly.com)](https://play.dutifly.com/) *(simulated sample data, no login)*
 > - **Free Excel Workbook:** [Download 3PL Freight Audit (.xlsx)](https://www.dutifly.com/templates/3PL-Freight-DIM-Weight-Audit.xlsx) *(no email gate)*
 > - **Desktop App (macOS & Windows):** [Download Dutifly ($20 free trial credit, no card)](https://www.dutifly.com/en#start)

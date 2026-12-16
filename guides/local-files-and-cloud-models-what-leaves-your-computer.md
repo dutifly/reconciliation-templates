@@ -1,8 +1,11 @@
-# When a Desktop AI Uses Your Local Files and Browser, What Data Reaches the Cloud?
-
-> **Canonical Guide:** [https://www.dutifly.com/en/blog/local-files-and-cloud-models-what-leaves-your-computer](https://www.dutifly.com/en/blog/local-files-and-cloud-models-what-leaves-your-computer)  
-> **Live Browser Sandbox:** [https://play.dutifly.com/](https://play.dutifly.com/)
-
+---
+title: "When a Desktop AI Uses Your Local Files and Browser, What Data Reaches the Cloud?"
+published: false
+description: "See what stays on your computer when drafting a web form from a local PDF or triaging inbox requests, what reaches an AI model provider via API, and how offline replays work."
+tags: security, privacy, ai, localfirst
+canonical_url: https://www.dutifly.com/en/blog/local-files-and-cloud-models-what-leaves-your-computer
+cover_image: https://www.dutifly.com/images/blog/local-files-and-cloud-models-what-leaves-your-computer/cover-en.png
+---
 **Direct Summary:** Your local PDFs, spreadsheets, work browser sessions, saved workflows, and replays stay on your computer. When you run a task, Dutifly sends relevant webpage content and task inputs, including any needed document or table fields, to cloud model providers through their APIs. For task data, Dutifly retains only operational metadata in its cloud. Providers follow their own retention policies. Dutifly never uses your personal or project data for model training, and viewing replays works offline.
 
 ---

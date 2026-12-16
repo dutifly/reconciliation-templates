@@ -1,8 +1,11 @@
-# Stop Re-Explaining Rules in Every Chat: Save Recurring Web Work as a No-Code Workflow
-
-> **Canonical Guide:** [https://www.dutifly.com/en/blog/turn-recurring-web-work-into-reusable-workflows](https://www.dutifly.com/en/blog/turn-recurring-web-work-into-reusable-workflows)  
-> **Live Browser Sandbox:** [https://play.dutifly.com/](https://play.dutifly.com/)
-
+---
+title: "Stop Re-Explaining Rules in Every Chat: Save Recurring Web Work as a No-Code Workflow"
+published: false
+description: "Which prompt template belongs in the paper's appendix? Save the steps for checking project instructions, finding the right version in code, and verifying the finished document."
+tags: ai, workflow, nocode, productivity
+canonical_url: https://www.dutifly.com/en/blog/turn-recurring-web-work-into-reusable-workflows
+cover_image: https://www.dutifly.com/images/blog/turn-recurring-web-work-into-reusable-workflows/cover-en.png
+---
 **Direct Summary:** Describe a recurring web or file routine once in plain English inside Dutifly and add any exception rules in the sidebar, with no code or flowcharts. For example, ask it to check delivery status before drafting a customer follow-up and hold delayed orders for your judgment. Once the first result checks out, review the steps and save the workflow on your computer so future runs apply those rules to current records.
 
 ---

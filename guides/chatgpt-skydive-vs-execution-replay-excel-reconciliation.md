@@ -1,8 +1,11 @@
-# ChatGPT Skydive Is Faster. Can You Hand It Your Weekly Work?
-
-> **Canonical Guide:** [https://www.dutifly.com/en/blog/chatgpt-skydive-vs-execution-replay-excel-reconciliation](https://www.dutifly.com/en/blog/chatgpt-skydive-vs-execution-replay-excel-reconciliation)  
-> **Live Browser Sandbox:** [https://play.dutifly.com/](https://play.dutifly.com/)
-
+---
+title: "ChatGPT Skydive Is Faster. Can You Hand It Your Weekly Work?"
+published: false
+description: "OpenAI's new Mac assistant can click and type as you talk. What happens when you need to check its work before submitting anything?"
+tags: ai, macos, productivity, automation
+canonical_url: https://www.dutifly.com/en/blog/chatgpt-skydive-vs-execution-replay-excel-reconciliation
+cover_image: https://www.dutifly.com/images/blog/chatgpt-skydive-vs-execution-replay-excel-reconciliation/cover-en.png
+---
 **Direct Summary:** ChatGPT Skydive lets you talk or type while it operates your Mac in real time. Dutifly runs recurring tasks in a separate work browser on Windows or Mac, leaving your mouse free. You can set it to pause before Submit and use offline Execution Replay to compare source records with edits and drafts. A saved workflow applies your rules and checks to new files using the portal actions Dutifly has learned.
 
 ---

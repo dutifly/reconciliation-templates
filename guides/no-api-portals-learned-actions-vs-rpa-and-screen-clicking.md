@@ -1,8 +1,11 @@
-# When a Work Website Has No API: Website-to-CLI Actions vs. Desktop RPA and Screen-Clicking AI
-
-> **Canonical Guide:** [https://www.dutifly.com/en/blog/no-api-portals-learned-actions-vs-rpa-and-screen-clicking](https://www.dutifly.com/en/blog/no-api-portals-learned-actions-vs-rpa-and-screen-clicking)  
-> **Live Browser Sandbox:** [https://play.dutifly.com/](https://play.dutifly.com/)
-
+---
+title: "When a Work Website Has No API: Website-to-CLI Actions vs. Desktop RPA and Screen-Clicking AI"
+published: false
+description: "Compare four ways to check shipments, pull records, and draft web forms on a two-factor authentication admin portal that offers no API."
+tags: automation, ai, architecture, webdev
+canonical_url: https://www.dutifly.com/en/blog/no-api-portals-learned-actions-vs-rpa-and-screen-clicking
+cover_image: https://www.dutifly.com/images/blog/no-api-portals-learned-actions-vs-rpa-and-screen-clicking/cover-en.png
+---
 **Direct Summary:** When a work portal has no API, first check whether a web data connector supports its sign-in method for simple table imports. For tasks that involve navigating detail pages or filling out web forms from local PDFs, you can compare desktop RPA, screen-based agents, and Dutifly. In Dutifly, you sign in inside its built-in work browser, use structured site actions, and review paused drafts offline in Execution Replay.
 
 ---

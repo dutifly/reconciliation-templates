@@ -1,8 +1,11 @@
-# Try Dutifly in Your Browser Before Installing It: A Live Workspace Tour
-
-> **Canonical Guide:** [https://www.dutifly.com/en/blog/try-dutifly-playground-in-your-browser](https://www.dutifly.com/en/blog/try-dutifly-playground-in-your-browser)  
-> **Live Browser Sandbox:** [https://play.dutifly.com/](https://play.dutifly.com/)
-
+---
+title: "Try Dutifly in Your Browser Before Installing It: A Live Workspace Tour"
+published: false
+description: "A customer emails asking to fix a shipping address. Has the warehouse printed the label yet? Test how Dutifly checks Gmail, Shopify, and ShipStation in your browser, then verify the source apps yourself."
+tags: ai, webdev, sandbox, productivity
+canonical_url: https://www.dutifly.com/en/blog/try-dutifly-playground-in-your-browser
+cover_image: https://www.dutifly.com/images/blog/try-dutifly-playground-in-your-browser/cover-en.png
+---
 **Direct Summary:** Open Dutifly Playground at play.dutifly.com in your browser to test the app inside a simulated workspace for a fictional brand called Pine & Trail, with no installer or account required. Try checking customer address-change emails in Gmail against Shopify fulfillment status and ShipStation shipping labels, then open those apps yourself to verify every order. Because this public demo is shared, other visitors can see and change tasks, files, and workflows, so use sample data only.
 
 ---

@@ -1,8 +1,11 @@
-# With ChatGPT Work and Claude Cowork Here, Why Build Dutifly Around Execution Replay?
-
-> **Canonical Guide:** [https://www.dutifly.com/en/blog/gpt-work-claude-cowork-vs-execution-replay](https://www.dutifly.com/en/blog/gpt-work-claude-cowork-vs-execution-replay)  
-> **Live Browser Sandbox:** [https://play.dutifly.com/](https://play.dutifly.com/)
-
+---
+title: "With ChatGPT Work and Claude Cowork Here, Why Build Dutifly Around Execution Replay?"
+published: false
+description: "An AI assistant updated four cells in your shipment tracker. Before you approve the changes, can you see the figures it read from the carrier's portal?"
+tags: ai, productivity, automation, desktop
+canonical_url: https://www.dutifly.com/en/blog/gpt-work-claude-cowork-vs-execution-replay
+cover_image: https://www.dutifly.com/images/blog/gpt-work-claude-cowork-vs-execution-replay/cover-en.png
+---
 **Direct Summary:** ChatGPT's desktop work features and Claude Cowork let people work with local files and websites without writing code. They are a good fit when you can review the finished document yourself. For a shipment reconciliation, you may also need the original portal figures, the previous Excel values, and the claim drafts awaiting approval. Dutifly runs a little slower to save those records, so you can check them together afterward in offline Execution Replay.
 
 ---

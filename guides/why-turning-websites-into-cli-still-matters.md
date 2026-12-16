@@ -1,8 +1,11 @@
-# With ChatGPT Skydive and Browser Use, Does Turning Websites Into a CLI Still Matter?
-
-> **Canonical Guide:** [https://www.dutifly.com/en/blog/why-turning-websites-into-cli-still-matters](https://www.dutifly.com/en/blog/why-turning-websites-into-cli-still-matters)  
-> **Live Browser Sandbox:** [https://play.dutifly.com/](https://play.dutifly.com/)
-
+---
+title: "With ChatGPT Skydive and Browser Use, Does Turning Websites Into a CLI Still Matter?"
+published: false
+description: "Does Qty mean cartons or individual units, and which ID belongs in Ref #? Reading webpages is already easy for modern AI, but turning web forms into CLI actions lets your team settle field rules once and reuse them."
+tags: ai, automation, productivity, webdev
+canonical_url: https://www.dutifly.com/en/blog/why-turning-websites-into-cli-still-matters
+cover_image: https://www.dutifly.com/images/blog/why-turning-websites-into-cli-still-matters/cover-en.png
+---
 **Direct Summary:** Agents like Codex, ChatGPT Skydive, and Browser Use already navigate websites and read tables well on their own. Turning websites into CLI-style actions in Dutifly matters when filling out multi-field web forms. A CLI action exposes the form's exact fields and accepted formats, while a saved local workflow keeps your team's field rules, such as which ID belongs in Ref #, where to pull values, when to leave conflicting units blank, and when to pause before Submit for offline Execution Replay review.
 
 ---
