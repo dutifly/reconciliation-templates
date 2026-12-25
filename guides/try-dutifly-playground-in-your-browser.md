@@ -6,7 +6,7 @@ tags: ai, webdev, sandbox, productivity
 canonical_url: https://www.dutifly.com/en/blog/try-dutifly-playground-in-your-browser
 cover_image: https://www.dutifly.com/images/blog/try-dutifly-playground-in-your-browser/cover-en.png
 ---
-**Direct Summary:** Open Dutifly Playground at play.dutifly.com in your browser to test the app inside a simulated workspace for a fictional brand called Pine & Trail, with no installer or account required. Try checking customer address-change emails in Gmail against Shopify fulfillment status and ShipStation shipping labels, then open those apps yourself to verify every order. Because this public demo is shared, other visitors can see and change tasks, files, and workflows, so use sample data only.
+Open Dutifly Playground at play.dutifly.com in your browser to test the app inside a simulated workspace for a fictional brand called Pine & Trail, with no installer or account required. Try checking customer address-change emails in Gmail against Shopify fulfillment status and ShipStation shipping labels, then open those apps yourself to verify every order. Because this public demo is shared, other visitors can see and change tasks, files, and workflows, so use sample data only.
 
 ---
 
@@ -18,9 +18,9 @@ A recorded product video cannot show how an app handles the specific question yo
 
 Note before you start: `play.dutifly.com` is a **shared public demo**. Other visitors can see and change tasks, files, and workflows, and the workspace resets after five minutes of idle time (or whenever you click `Reset Sandbox` in the top bar). Use only the built-in sample data and never enter real passwords or company records.
 
-> **Try It Yourself (Zero Install / Free Templates)**
+> **Try it with sample data**
 > - **Live Browser Sandbox:** [Launch Dutifly Playground (play.dutifly.com)](https://play.dutifly.com/) *(simulated sample data, no login)*
-> - **Desktop App (macOS & Windows):** [Download Dutifly ($20 free trial credit, no card)](https://www.dutifly.com/en#start)
+> - [Dutifly Desktop](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64) includes $20 in trial credit, valid for 1 month, with no card required. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
 
 ## What is inside the `play.dutifly.com` workspace?
 
@@ -54,13 +54,14 @@ Open `Sheets` and `Gmail` on the left to check each ticket and order number row 
 
 ## Browse what actions are available on each connected site
 
-In Dutifly's left sidebar, you can inspect the actions available for each connected app without an API integration. In the sample workspace, Gmail lists 11 actions (such as finding correspondence, downloading attachments, and saving reply drafts), Shopify lists 10 actions (such as finding orders and reading order details), ShipStation lists 9 actions (such as reading orders awaiting shipment and inspecting recent labels), and Google Sheets lists 6 actions.
+The sidebar lists actions available for each connected app, such as reading an order, checking labels and saving drafts. To evaluate your own browser agent, run the [Accounting Operations Sandbox](https://github.com/dutifly/accounting-ops-sandbox) locally with the included reference answers.
 
 ## Moving from the browser demo to your own computer
 
-When you want to try a routine task on your own work websites (`Download for Mac / Windows` in the top bar, or [download here](https://www.dutifly.com/en#first-task)), you sign into your sites inside Dutifly's separate local work browser and complete any two-factor authentication yourself.
+For your own work, [download Dutifly](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64). Sign in to your sites in the separate work browser and complete any 2FA or CAPTCHA prompts yourself.
 
-Your local files, signed-in sessions, saved workflows, and offline Execution Replay snapshots stay on your computer, while cloud model services process the page and file context needed for active steps. Registration includes $20 in free trial credit with no card required: start with one read-only summary across two tabs you check every day, inspect the captured records in Execution Replay, and save the workflow once it fits your routine.
+Original files, signed-in sessions, workflows and saved replays stay on your device. During a run, the configured cloud model API receives the webpage, spreadsheet and document fields needed for the active step over an encrypted connection. Dutifly does not retain that content or use it for training. Providers apply their own API policies.
+
 ---
 
 ## Frequently Asked Questions
@@ -79,7 +80,7 @@ Every app on the left side of the workspace is interactive. After asking Dutifly
 
 ### What changes when I move from Playground to the desktop app?
 
-On the Windows (64-bit, Windows 10/11) or macOS (Apple silicon) desktop app, you sign into your own work websites inside a separate local work browser. Your local files, signed-in sessions, saved workflows, and offline Execution Replay snapshots stay on your computer, while cloud model services process the page and file context needed during active steps. Registration includes $20 in free trial credit with no card required.
+The desktop app connects to your own authorized sites and local files. The public demo uses synthetic data. After a run, open offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay) to step through captured webpage snapshots, switch to full previews of PDFs read during the task and compare before-and-after cell values in the working copy.
 
 ---
 

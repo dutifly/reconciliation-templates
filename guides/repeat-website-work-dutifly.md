@@ -6,11 +6,11 @@ tags: automation, excel, productivity, ai
 canonical_url: https://www.dutifly.com/en/blog/repeat-website-work-dutifly
 cover_image: https://www.dutifly.com/images/blog/repeat-website-work-dutifly/cover-en.png
 ---
-**Summary:** Start with a read-only supplier check. Then try writing exceptions to a local workbook or preparing a claim that stops before Submit. Each example includes an instruction and a way to check the result.
+Start with a read-only supplier check. Then try recording exceptions in a working copy or reviewing a live claim before submission.
 
 ---
 
-These are illustrative workflows, not customer case studies. On macOS or Windows, sign in to the relevant portal in Dutifly’s isolated work browser. Complete any two-factor authentication (2FA) yourself. You can run these checks without setting up an API.
+These examples use simulated records. On macOS (Apple silicon) and Windows (x64), sign in to your own portal in the separate work browser and complete 2FA or CAPTCHA prompts yourself.
 
 ## 1. Match supplier invoices to Excel in read-only mode
 
@@ -22,9 +22,11 @@ Open **Execution Replay** and pick a flagged invoice. Compare the captured numbe
 
 > Match each shipment in `June-3PL-Freight-Bill.xlsx` to the fulfillment portal by shipment ID. Compare billed weight with shipped weight and check for duplicate surcharges. Write the exceptions to `Overcharges.xlsx`. Leave the portal unchanged.
 
-A higher billed weight can reflect dimensional pricing. In Replay, check the captured shipment row against the before-and-after cell values in the output workbook. Look for the weight basis and the surcharge description before you dispute a charge.
+A higher billed weight can reflect dimensional pricing. Check the weight basis and surcharge description before disputing a charge. Dutifly edits a local `.xlsx` working copy. Export creates a new file and leaves the original untouched. After a run, open offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay) to step through captured webpage snapshots, switch to full previews of PDFs read during the task and compare before-and-after cell values in the working copy.
 
-## 3. Prepare a shortage claim and pause before Submit
+## 3. Prepare a shortage claim
+
+Enable **Pause before Submit** for a live review just before final submission. Cancelling, rejecting or timing out ends the run. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
 
 > Match each shortage in `Disputed-POs.xlsx` to its purchase order in Vendor Central. Use the delivery date and carton count from the signed `BOL.pdf` on my computer. Attach the PDF and pause on the review screen before Submit.
 
@@ -36,9 +38,9 @@ Tell Dutifly, “If the signed document lists cartons but the portal asks for un
 
 ---
 
-> **Try It Yourself (Zero Install / Free Templates)**
+> **Try it with sample data**
 > - **Live Browser Sandbox:** [Try Dutifly Playground (play.dutifly.com)](https://play.dutifly.com/) *(simulated sample data, no login)*
-> - **Desktop App (macOS & Windows):** [Download Dutifly ($20 free trial credit, no card)](https://www.dutifly.com/en#start)
+> - [Dutifly Desktop](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64) includes $20 in trial credit, valid for 1 month, with no card required. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
 
 ---
 

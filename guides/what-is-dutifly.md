@@ -1,12 +1,12 @@
 ---
 title: "What is Dutifly? How to check AI work with Execution Replay"
 published: false
-description: "Dutifly checks portal records against local Excel files and PDFs. See which rows the AI read, which cells changed, and where a draft paused before Submit."
+description: "Compare portal records with local spreadsheets and PDFs. Review a final submission live and inspect captured evidence offline afterward."
 tags: ai, desktop, automation, productivity
 canonical_url: https://www.dutifly.com/en/blog/what-is-dutifly
 cover_image: https://www.dutifly.com/images/blog/what-is-dutifly/cover-en.png
 ---
-**Summary:** Dutifly is a desktop AI app for macOS and Windows. It compares records from work websites with files on your computer. Execution Replay keeps a local record of what the AI saw and changed.
+Dutifly is a desktop AI app for macOS (Apple silicon) and Windows (x64). It compares records from work websites with files on your computer. Execution Replay keeps a local record of what the AI saw and changed.
 
 ---
 
@@ -14,7 +14,7 @@ cover_image: https://www.dutifly.com/images/blog/what-is-dutifly/cover-en.png
 
 A supplier has corrected an invoice since you checked it this morning. The amount in your spreadsheet still looks wrong. Opening the portal now shows the new total. How do you find out which amount the AI saw?
 
-Open the morning run in **Execution Replay**. The snapshot shows the invoice number and amount as they appeared at the time. If Dutifly updated a cell in Excel, you can see its previous value and the value it wrote.
+Open the morning run in **Execution Replay**. The snapshot shows the invoice number and amount as they appeared at the time. Switch to the full preview of the PDF read during that step and check the invoice total. For spreadsheet edits, inspect the old and new values. Dutifly edits a local `.xlsx` working copy. Export creates a new file and leaves the original untouched.
 
 ## Try a read-only check first
 
@@ -28,21 +28,23 @@ You can also use a CSV export. Pick one flagged invoice and compare its captured
 
 ## What happens before Submit?
 
-If you ask Dutifly to prepare a dispute, it fills in the form and pauses on the review screen. Check the draft against the invoice before deciding whether to submit. Replay reads snapshots on your computer. It works offline, so opening it neither refreshes the portal nor sends the dispute again.
+Enable **Pause before Submit** for a live review just before final submission. Cancelling, rejecting or timing out ends the run. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
+
+Dutifly marks unfinished runs as `incomplete`. Dutifly never automatically retries pending writes or writes with an unknown outcome. Check the destination before deciding whether to resubmit.
 
 ## What carries over to the next run?
 
 Tell **Workflow Memory** how you handle exceptions. For example, “When the amounts match but the due dates differ, leave the date alone and flag it for me.” Save that rule locally. Next time, Dutifly applies it to the current portal records and the new files.
 
-Your spreadsheets, PDFs, workflows, and replays stay on your computer. During a run, model services process only the page and table context needed for the current step. They do not use it for model training. Dutifly does not retain files or webpage text on its servers.
+Original files, signed-in sessions, workflows and replays stay on your device. During a run, the configured cloud model API receives the webpage, spreadsheet and document fields needed for the active step over an encrypted connection. Dutifly does not retain that content or use it for training. Providers apply their own API policies.
 
-[Try a read-only check](https://www.dutifly.com/en#first-task) with $20 in free trial credit. No card is required.
+New schedules automatically approve structured workflow writes by default. Choose manual approval in advanced settings for individual review. Keep the app running and the computer awake and online.
 
 ---
 
-> **Try It Yourself (Zero Install / Free Templates)**
+> **Try it with sample data**
 > - **Live Browser Sandbox:** [Try Dutifly Playground (play.dutifly.com)](https://play.dutifly.com/) *(simulated sample data, no login)*
-> - **Desktop App (macOS & Windows):** [Download Dutifly ($20 free trial credit, no card)](https://www.dutifly.com/en#start)
+> - [Dutifly Desktop](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64) includes $20 in trial credit, valid for 1 month, with no card required. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
 
 ---
 

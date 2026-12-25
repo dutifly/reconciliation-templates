@@ -6,7 +6,7 @@ tags: ai, macos, productivity, automation
 canonical_url: https://www.dutifly.com/en/blog/chatgpt-skydive-vs-execution-replay-excel-reconciliation
 cover_image: https://www.dutifly.com/images/blog/chatgpt-skydive-vs-execution-replay-excel-reconciliation/cover-en.png
 ---
-**Direct Summary:** ChatGPT Skydive lets you talk or type while it operates your Mac in real time. Dutifly runs recurring tasks in a separate work browser on Windows or Mac, leaving your mouse free. You can set it to pause before Submit and use offline Execution Replay to compare source records with edits and drafts. A saved workflow applies your rules and checks to new files using the portal actions Dutifly has learned.
+ChatGPT Skydive lets you talk or type while it operates your Mac. Dutifly runs recurring tasks in a separate work browser on macOS (Apple silicon) and Windows (x64). Review the final submission live when enabled and inspect captured evidence offline afterward.
 
 ---
 
@@ -36,7 +36,9 @@ Sign in to the portal through Dutifly's built-in work browser. Complete any two-
 
 ### 2. Review the draft before submission
 
-After a run finishes, open offline Execution Replay on your computer. One side shows the webpage rows or PDF lines captured during the run; the other shows the previous and updated values of changed cells in your workbook copy. For a task set to pause before submission, Dutifly stops on the review screen before `Submit` so you can check the drafted fields and attachments first. Opening a replay reads local snapshots only, without reloading the portal or submitting a form twice.
+Enable **Pause before Submit** for a live review just before final submission. Cancelling, rejecting or timing out ends the run. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
+
+Dutifly edits a local `.xlsx` working copy. Export creates a new file and leaves the original untouched. After a run, open offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay) to step through captured webpage snapshots, switch to full previews of PDFs read during the task and compare before-and-after cell values in the working copy.
 
 ### 3. What the workflow remembers next month
 
@@ -53,9 +55,9 @@ Both results passed verification. Looking only at the total would have hidden wh
 
 In a separate [three-round consistency study](https://www.dutifly.com/en/blog/reusable-workflows-agent-consistency), we selected 22 Toolathlon tasks with inconsistent results. Both agents used the same execution model (`gpt-6.1-sol` at low reasoning effort). Baseline Toolathlon Agent passed all three rounds on `8/22` tasks (`36.4%`). Dutifly Agent, reusing successful workflows in later rounds, passed all three rounds on `22/22` tasks (`100%`). Those results apply specifically to the 22 selected tasks and documented test procedure.
 
-> **Try It Yourself (Zero Install / Free Templates)**
-> - **Live Browser Sandbox:** [Explore the reconciliation walkthrough](https://www.dutifly.com/en/playground?scenario=accounting-ap-reconciliation) *(simulated sample data, no login)*
-> - **Desktop App (macOS & Windows):** [Download Dutifly ($20 free trial credit, no card)](https://www.dutifly.com/en#start)
+> **Try it with sample data**
+> - [Try the hosted Playground](https://play.dutifly.com/) with synthetic records.
+> - [Dutifly Desktop](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64) includes $20 in trial credit, valid for 1 month, with no card required. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
 
 ## Feature comparison (December 14, 2026)
 
@@ -63,32 +65,33 @@ In a separate [three-round consistency study](https://www.dutifly.com/en/blog/re
 | :--- | :--- | :--- |
 | **Primary use** | Live assistance on your active Mac desktop | Running recurring tasks with saved rules and offline review records |
 | **How it operates** | Streams live desktop video to `GPT-6.1 Terra` with typed or voice input; moves your active cursor (action speed adjustable) | Uses learned portal actions inside a built-in work browser; processes local `.xlsx`/`.csv` files and reads `PDF` documents |
-| **Operating systems** | macOS at launch (Windows announced as coming soon) | Windows (64-bit, Windows 10/11) and macOS (Apple silicon) |
+| **Operating systems** | macOS at launch (Windows announced as coming soon) | Windows (x64) and macOS (Apple silicon) |
 | **Cursor & multitasking** | Shares your desktop cursor; mouse or keyboard input may pause actions, and Stop or double `Escape` within 1s (outside active text fields) ends the task | Runs in its own work browser window so your cursor and other apps stay free |
-| **Checking accuracy** | Watch live screen overlays, slow down actions, or step in mid-run | Open offline Execution Replay to compare captured portal rows, Excel values before and after edits, and paused drafts |
-| **Before submission** | Briefly pauses for review before certain actions, such as sending a message or permanently deleting a file | Can pause web forms before `Submit` so you inspect the draft before deciding whether to submit |
-| **Data handling** | Streams desktop video (plus mic audio when listening is on); excluded from training and raw media not retained (safety flags may retain transcript, summary, and action log) | Files, sessions, workflows, and replays stay local; model providers process active step context via cloud APIs (excluded from training; Dutifly servers retain no page text or task inputs) |
+| **Checking accuracy** | Watch live screen overlays, slow down actions, or step in mid-run | Review captured webpages, full PDF previews and working-copy cell changes by step after the run |
+| **Before submission** | Briefly pauses for review before certain actions, such as sending a message or permanently deleting a file | Enable `Pause before Submit` for live review of the final submission |
+| **Data handling** | Streams desktop video and microphone audio when listening is on | Original files, sessions, workflows and replays stay local. The cloud model provider processes active step fields under its own API policies. |
 | **Reuse across runs** | Custom instructions for general preferences plus spoken or typed instructions | Locally saves learned portal actions, matching order, exception thresholds, and final checks |
-| **Pricing & quota** | ChatGPT Pro $100-$500/mo (~5 hrs/wk on Pro 100 if full weekly quota is used; outside EEA/UK/CH) or assigned Business Premium seats | $20 free trial credit (no card); optional $20/mo plan ($100/mo usage credit in months 1-3, $20/mo from month 4) |
+| **Pricing & quota** | Usage counts toward the applicable plan quota | $20 in trial credit, valid for 1 month, with no card required |
 
 ## Which one fits your work?
 
 Choose Skydive when you work on a Mac, subscribe to ChatGPT Pro or Business Premium, and want to talk or type through an ad hoc task while watching it happen on screen.
 
-Choose Dutifly on Windows or Mac when you need to keep working during a batch run, review source records and drafts before submission, and reuse the same rules and final checks on next month's files.
+Choose Dutifly on macOS (Apple silicon) and Windows (x64) when you need to keep working during a batch run, review source records and drafts before submission, and reuse the same rules and final checks on next month's files.
 
-[Download Dutifly for Windows or Mac](https://www.dutifly.com/en#first-task) to start with `$20` in free trial credit and no card required. Start with a read-only comparison on one familiar portal, then open Execution Replay and check a captured row against your workbook.
+Start with a read-only comparison on one familiar portal, then check a captured row against your workbook in Execution Replay.
+
 ---
 
 ## Frequently Asked Questions
 
 ### Who can use ChatGPT Skydive at launch?
 
-Beginning December 14, 2026, OpenAI started rolling out Skydive in the macOS ChatGPT desktop app, with Windows support announced for a later release. Access covers individual ChatGPT Pro ($100, $200, and $500/month) plans outside the EEA, the UK, and Switzerland, plus assigned ChatGPT Business Premium seats where ChatGPT is available. Dutifly runs on both Windows (64-bit, Windows 10/11) and macOS (Apple silicon).
+Beginning December 14, 2026, OpenAI started rolling out Skydive in the macOS ChatGPT desktop app, with Windows support announced for a later release. Access covers individual ChatGPT Pro ($100, $200, and $500/month) plans outside the EEA, the UK, and Switzerland, plus assigned ChatGPT Business Premium seats where ChatGPT is available. Dutifly runs on both Windows (x64) and macOS (Apple silicon).
 
 ### How do I verify what changed without watching the screen for the whole run?
 
-In Skydive, you can slow down its clicking and typing speed, watch actions on screen as they happen, or stop it on a page to inspect. In Dutifly, you open offline Execution Replay on your computer after the run to compare captured webpage rows against the previous and updated values of changed workbook cells, along with any draft paused before Submit.
+In Skydive, you can slow down its clicking and typing speed or stop it on a page to inspect. In Dutifly, review the final submission live with `Pause before Submit` enabled. Offline replay covers only tasks that ran in Dutifly.
 
 ### Can I keep using my mouse and other apps while a task runs?
 
@@ -96,11 +99,11 @@ Skydive shares your desktop cursor. Moving your mouse or typing can pause some a
 
 ### What desktop or workbook data is sent to the AI provider?
 
-Skydive streams your desktop while it works and processes microphone audio when voice listening is enabled. OpenAI states Skydive app data is excluded from model training and raw video, images, and audio are not retained, though a safety flag may retain a transcript, screen summary, and action record. Dutifly keeps your files, signed-in sessions, workflows, and replays on your computer. During execution, model providers process the relevant page content and task inputs needed for the current step through cloud APIs. This data is excluded from model training. Dutifly retains operational task metadata and does not retain work webpage content or task inputs. Model providers apply their own retention policies. Offline replay reads snapshots stored on your computer.
+Skydive streams your desktop while it works and processes microphone audio when voice listening is enabled. Dutifly keeps your files, signed-in sessions, workflows and replays on your device. During a run, the configured cloud model API receives the webpage, spreadsheet and document fields needed for the active step over an encrypted connection. Dutifly does not retain that content or use it for training. Providers apply their own API policies.
 
 ### How do pricing and weekly usage allowances compare?
 
-Skydive draws from your shared weekly ChatGPT and Codex quota, including active voice listening time; on Pro 100 ($100/month), devoting the full weekly allowance to Skydive covers roughly five hours. Dutifly includes $20 in free trial credit on registration with no card required, and offers an optional $20/month subscription ($100/month usage credit in paid months 1-3, $20/month from month 4, pausing automatically at $0 with no overage charges).
+Skydive draws from the applicable ChatGPT and Codex quota. Dutifly includes $20 in trial credit, valid for 1 month, with no card required. Viewing a saved replay offline uses no credits.
 
 ---
 

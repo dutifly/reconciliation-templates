@@ -1,18 +1,16 @@
-# Accounting, 3PL Freight & Shortage Reconciliation Templates (`.xlsx`) + Browser-Local Checkers
+# Reconciliation templates for accounts payable, freight and e-commerce
 
-Free, zero-macro Excel (`.xlsx`) workbooks, synthetic sample CSV/XLSX datasets, and **browser-local exception checkers** (`0` bytes uploaded, no signup) for US bookkeeping, accounts payable (AP), 3PL freight audit, Amazon FBA / Vendor Central, and Shopify inventory teams.
+Download macro-free Excel workbooks and synthetic CSV and XLSX files. Check purchase orders against receipts and bills, investigate a missing deposit or review a carrier surcharge. All sample vendors, references, card numbers and amounts are fictional.
 
-> **Synthetic Sample Data Notice:** Every vendor name, invoice number, shipment ID, PO reference, card number, and dollar amount in these workbooks and sample CSVs is **synthetic illustrative data** created for reproducible verification. None of these files contain customer records.
+**[Try the hosted Playground](https://play.dutifly.com/)** · **[Run the open-source benchmark](https://github.com/dutifly/accounting-ops-sandbox)** · **[Open the free checkers](https://www.dutifly.com/tools)**
 
-- **Free Browser-Local Spreadsheet Checkers (No Login · 0 Bytes Uploaded):** [https://www.dutifly.com/tools](https://www.dutifly.com/tools)
-- **Try Multi-App Workflows Live in Browser (No Install / No Login):** [https://play.dutifly.com/](https://play.dutifly.com/)
-- **Dutifly Desktop App (macOS & Windows, $20 free trial credit, no card):** [https://www.dutifly.com/en](https://www.dutifly.com/en)
+## From a workbook to a multi-site reconciliation
 
----
+Start with a sample below. To test a browser or desktop agent, run the [Accounting Operations Sandbox](https://github.com/dutifly/accounting-ops-sandbox) locally. It includes simulated business systems, synthetic records and machine-readable reference answers. Match a payout to posted deposits by reference, check a return against the support log or reconcile a quarter for each of five accounting clients. To see Dutifly in action without installing software, use only sample data in the shared [Playground](https://play.dutifly.com/).
 
-## Free Browser-Local Spreadsheet Checkers & Calculators (`0 Bytes Uploaded`)
+## Free browser-local spreadsheet checkers
 
-Every tool below runs 100% inside browser memory enforced by `Content-Security-Policy: connect-src 'none'` (open Chrome DevTools `F12 -> Network` to verify zero outbound data requests).
+The checkers process files in your browser without uploading them. No signup is required.
 
 | Live Tool (`www.dutifly.com/tools/*`) | Target Exception & Input Files | Repo Sample Dataset |
 | :--- | :--- | :--- |
@@ -29,17 +27,31 @@ Every tool below runs 100% inside browser memory enforced by `Content-Security-P
 | Workbook | Target Workflow | Formula & Exception Rules Included | Step-by-Step Guide |
 | :--- | :--- | :--- | :--- |
 | [`workbooks/AP-2FA-Portal-Invoice-Tie-Out.xlsx`](./workbooks/AP-2FA-Portal-Invoice-Tie-Out.xlsx) | Weekly AP open-bills ledger vs. 2FA supplier / freight billing portal | Flags missing invoices (`INV-4022`), variances over `$50` (`INV-4021` `+$1,420`), minor wire/handling fees (`+$35`), and due-date mismatches (`INV-3086`) | [Reconcile 2FA Supplier & Freight Portals Against Excel](https://www.dutifly.com/en/blog/reconcile-2fa-supplier-freight-portals-excel) |
-| [`workbooks/3PL-Freight-DIM-Weight-Audit.xlsx`](./workbooks/3PL-Freight-DIM-Weight-Audit.xlsx) | Weekly 3PL fulfillment bill vs. contract dimensional weight & accessorial terms | Computes `MAX(Actual, ROUNDUP((L*W*H)/Divisor, 0))` to flag wrong DIM divisors (`139` vs. `166`), scan-dimension jumps, and residential surcharges on commercial docks | [3PL Invoice Audits & Shortage Claims With Pre-Submit Replay](https://www.dutifly.com/en/blog/amazon-shortage-claims-3pl-invoice-audits-replay) |
-| [`workbooks/Vendor-Central-Shortage-Claim-Checklist.xlsx`](./workbooks/Vendor-Central-Shortage-Claim-Checklist.xlsx) | Pre-submit staging for retailer / Amazon Vendor Central (1P) shortage disputes | Separates ready-to-draft POs from 3 hold conditions: cartons-vs-units ambiguity, missing signed BOL PDF, and wrong-PO PDF attachment | [Pre-Submit Verification With Execution Replay](https://www.dutifly.com/en/blog/amazon-shortage-claims-3pl-invoice-audits-replay) |
+| [`workbooks/3PL-Freight-DIM-Weight-Audit.xlsx`](./workbooks/3PL-Freight-DIM-Weight-Audit.xlsx) | Weekly 3PL fulfillment bill vs. contract dimensional weight & accessorial terms | Computes `MAX(Actual, ROUNDUP((L*W*H)/Divisor, 0))` to flag wrong DIM divisors (`139` vs. `166`), scan-dimension jumps, and residential surcharges on commercial docks | [3PL invoice audits and live claim review](https://www.dutifly.com/en/blog/amazon-shortage-claims-3pl-invoice-audits-replay) |
+| [`workbooks/Vendor-Central-Shortage-Claim-Checklist.xlsx`](./workbooks/Vendor-Central-Shortage-Claim-Checklist.xlsx) | Pre-submit staging for retailer / Amazon Vendor Central (1P) shortage disputes | Separates ready-to-draft POs from 3 hold conditions: cartons-vs-units ambiguity, missing signed BOL PDF, and wrong-PO PDF attachment | [Review a claim before submission](https://www.dutifly.com/en/blog/amazon-shortage-claims-3pl-invoice-audits-replay) |
 
 ---
 
-## Recommended Verification Pattern (Read-Only First)
+## How to verify a result
 
-1. **Start read-only.** Connect one portal you check every week inside an isolated local work browser. Leave portal records and your original workbook unchanged; write flagged rows to an output tab or review copy.
-2. **Verify source rows offline before booking adjustments.** In Dutifly's offline **Execution Replay**, compare the captured portal row side-by-side with the before-and-after Excel cell values without reloading the live portal.
-3. **Keep final `Submit` human-controlled.** For dispute or claim forms, pause on the review screen before `Submit` and check four items: PO/invoice match, units vs. cartons basis, carrier delivery date, and attached PDF header.
-4. **Domain caveat on 3PL & shortage audits:** A difference between actual weight and billed weight is a flag for human review alongside your contract rate card, cubic thresholds, and rounding rules—not automatic proof of overbilling. Similarly, a signed Bill of Lading documents carrier carton handoff and does not by itself guarantee SKU-level claim approval.
+1. **Check the source.** Match the transaction ID, date, currency and status. Two deposits can have the same amount. For a missing invoice, check for dropped leading zeros.
+2. **Investigate exceptions.** Compare a freight charge with the contract divisor, cubic thresholds and rounding rules. A weight difference alone does not prove an overcharge.
+3. **Review a claim.** Check the purchase order, carton or unit count, delivery date and attached PDF header. A signed bill of lading records the carrier handoff. It does not establish which individual items arrived.
+
+See [accounts payable reconciliation](https://www.dutifly.com/en/scenarios/accounting-ap-reconciliation) and [shortage claims and 3PL audits](https://www.dutifly.com/en/scenarios/ecommerce-claims-3pl-audit) for worked examples.
+
+## Using the templates with Dutifly Desktop
+
+The workbooks and free checkers work independently. For recurring portal checks, [Dutifly Desktop](https://www.dutifly.com/en) supports **macOS (Apple silicon)** and **Windows (x64)**. Registration includes **$20 in trial credit, valid for 1 month**, with no card required.
+
+- **Start read-only.** Sign in to the portal yourself in the separate work browser. Complete any 2FA and CAPTCHA prompts there. [How it works](https://www.dutifly.com/en/how-it-works)
+- **Keep the source file.** Dutifly edits a local `.xlsx` working copy and exports a new file. The original stays unchanged. Undo applies only to eligible cells from the most recent save. Check advanced formatting and macros separately.
+- **Review live.** Enable **Pause before Submit** to inspect the form just before final submission. Rejecting, cancelling or timing out ends the run. Earlier steps such as `Save & Continue` may already have stored drafts on the server. Those drafts remain saved.
+- **Check schedule settings.** New schedules automatically approve structured workflow writes by default. Choose manual approval in advanced settings for individual review. Keep the app running and the computer awake and online.
+- **Verify interrupted writes.** Unfinished runs are marked `incomplete` and retain step outcomes. Dutifly never automatically retries pending writes or writes with an unknown outcome. Check the destination before deciding whether to resubmit.
+- **Review afterward.** Open [Execution Replay](https://www.dutifly.com/en/docs/execution-replay) offline at no credit cost. Step through captured webpages, switch to a full preview of a PDF read during the task and compare before-and-after cell values in the working copy. Only runs performed in Dutifly have replay records.
+
+Original files, browser sessions, saved workflows and replays stay on your computer. During a desktop run, the configured cloud model API receives the webpage, spreadsheet and document fields needed for the active step over an encrypted connection. Dutifly does not retain this content or use it for training. Each provider applies its own API policies. [Data handling](https://www.dutifly.com/en/security)
 
 ## License
 
@@ -49,7 +61,7 @@ MIT — free to copy, adapt, and use in internal finance, bookkeeping, CAS, and 
 
 ## Practical Reconciliation & Desktop AI Verification Guides
 
-| Guide (Markdown Mirror) | Canonical Article |
+| Guide (Markdown edition) | Canonical Article |
 | :--- | :--- |
 | [With ChatGPT Work and Claude Cowork Here, Why Build Dutifly Around Execution Replay?](./guides/gpt-work-claude-cowork-vs-execution-replay.md) | [dutifly.com](https://www.dutifly.com/en/blog/gpt-work-claude-cowork-vs-execution-replay) |
 | [With ChatGPT Skydive and Browser Use, Does Turning Websites Into a CLI Still Matter?](./guides/why-turning-websites-into-cli-still-matters.md) | [dutifly.com](https://www.dutifly.com/en/blog/why-turning-websites-into-cli-still-matters) |
@@ -57,7 +69,7 @@ MIT — free to copy, adapt, and use in internal finance, bookkeeping, CAS, and 
 | [When a Work Website Has No API: Website-to-CLI Actions vs. Desktop RPA and Screen-Clicking AI](./guides/no-api-portals-learned-actions-vs-rpa-and-screen-clicking.md) | [dutifly.com](https://www.dutifly.com/en/blog/no-api-portals-learned-actions-vs-rpa-and-screen-clicking) |
 | [How to Check What AI Read, Changed, and Drafted With Execution Replay](./guides/execution-replay-verify-ai-work-without-watching-screen.md) | [dutifly.com](https://www.dutifly.com/en/blog/execution-replay-verify-ai-work-without-watching-screen) |
 | [Try Dutifly in Your Browser Before Installing It: A Live Workspace Tour](./guides/try-dutifly-playground-in-your-browser.md) | [dutifly.com](https://www.dutifly.com/en/blog/try-dutifly-playground-in-your-browser) |
-| [Line-by-Line Amazon Shortage Claims & 3PL Invoice Audits: Pre-Submit Verification With Execution Replay](./guides/amazon-shortage-claims-3pl-invoice-audits-replay.md) | [dutifly.com](https://www.dutifly.com/en/blog/amazon-shortage-claims-3pl-invoice-audits-replay) |
+| [Amazon shortage claims and 3PL invoice audits, from live review to offline replay](./guides/amazon-shortage-claims-3pl-invoice-audits-replay.md) | [dutifly.com](https://www.dutifly.com/en/blog/amazon-shortage-claims-3pl-invoice-audits-replay) |
 | [How to Reconcile High-Volume 2FA Supplier & Freight Portals Against Excel Without Cloud Scrapers Breaking](./guides/reconcile-2fa-supplier-freight-portals-excel.md) | [dutifly.com](https://www.dutifly.com/en/blog/reconcile-2fa-supplier-freight-portals-excel) |
 | [When a Desktop AI Uses Your Local Files and Browser, What Data Reaches the Cloud?](./guides/local-files-and-cloud-models-what-leaves-your-computer.md) | [dutifly.com](https://www.dutifly.com/en/blog/local-files-and-cloud-models-what-leaves-your-computer) |
 | [Getting It Right Once Is a Start. What About Next Time?](./guides/reusable-workflows-agent-consistency.md) | [dutifly.com](https://www.dutifly.com/en/blog/reusable-workflows-agent-consistency) |

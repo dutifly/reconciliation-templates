@@ -6,7 +6,7 @@ tags: ai, benchmarks, automation, agents
 canonical_url: https://www.dutifly.com/en/blog/reusable-workflows-agent-consistency
 cover_image: https://www.dutifly.com/images/blog/reusable-workflows-agent-consistency/cover-en.png
 ---
-**Summary:** Repeat work needs consistent delivery. Dutifly records task requirements in reusable workflows so each execution has a shared reference. Across 22 selected unstable tasks, the number passing all three rounds increased from 8 with Toolathlon Agent to 22 with Dutifly Agent. These results apply to the selected tasks and the workflow-reuse protocol described here.
+Repeat work needs consistent delivery. Dutifly records task requirements in reusable workflows so each execution has a shared reference. Across 22 selected unstable tasks, the number passing all three rounds increased from 8 with Toolathlon Agent to 22 with Dutifly Agent. These results apply to the selected tasks and the workflow-reuse protocol described here.
 
 ---
 
@@ -70,7 +70,7 @@ Everyday work has methods worth keeping: check delivery before following up with
 
 Describe those requirements in plain language, review the resulting workflow and confirm the key steps and delivery checks. When the next file arrives, use the relevant method again. When your requirements change, describe the changes to the steps or rules.
 
-Learned website capabilities, workflows and personal rules are saved on your machine. Dutifly does not retain them in its cloud or use your personal or project data for model training. During execution, task-related page content and inputs are sent to model services for processing; see the [privacy policy](https://www.dutifly.com/en/privacy).
+Learned actions, workflows and personal rules stay on your device. During a run, the configured cloud model API receives the webpage, spreadsheet and document fields needed for the active step over an encrypted connection. Dutifly does not retain that content or use it for training. Providers apply their own API policies. See the [privacy policy](https://www.dutifly.com/en/privacy).
 
 **Off your plate. Off your mind.** A completed task should also mean less repeated explaining and less uncertainty about the next run.
 
@@ -78,9 +78,9 @@ Learned website capabilities, workflows and personal rules are saved on your mac
 
 ---
 
-> **Try It Yourself (Zero Install / Free Templates)**
+> **Try it with sample data**
 > - **Live Browser Sandbox:** [Try Dutifly Playground (play.dutifly.com)](https://play.dutifly.com/) *(simulated sample data, no login)*
-> - **Desktop App (macOS & Windows):** [Download Dutifly ($20 free trial credit, no card)](https://www.dutifly.com/en#start)
+> - [Dutifly Desktop](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64) includes $20 in trial credit, valid for 1 month, with no card required. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
 
 ---
 

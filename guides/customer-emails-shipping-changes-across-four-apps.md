@@ -6,7 +6,7 @@ tags: ecommerce, automation, ai, customersupport
 canonical_url: https://www.dutifly.com/en/blog/customer-emails-shipping-changes-across-four-apps
 cover_image: https://www.dutifly.com/images/blog/customer-emails-shipping-changes-across-four-apps/cover-en.png
 ---
-**Direct Summary:** Before confirming a shipping address change or return follow-up in Gmail, check the order's fulfillment status in Shopify, verify whether a carrier label already exists in ShipStation, and review support or warehouse rows in Google Sheets. Dutifly can gather those records inside its built-in work browser, flag orders that already have labels or conflicting quantities, save a Gmail reply draft without sending it, and let you review the captured records in Execution Replay.
+Before confirming a shipping address change or return follow-up in Gmail, check the order's fulfillment status in Shopify, verify whether a carrier label already exists in ShipStation, and review support or warehouse rows in Google Sheets. Dutifly can gather those records inside its built-in work browser, flag orders that already have labels or conflicting quantities, save a Gmail reply draft without sending it, and let you review the captured records in Execution Replay.
 
 ---
 
@@ -31,9 +31,9 @@ A safer triage sequence checks three places first:
    - **No label created yet**: Prepare the address update or save a `Gmail` reply draft for review without sending it automatically.
    - **Label already printed or parcel in transit**: Leave the address untouched, skip the standard confirmation reply, and flag the order so an operator can decide whether to void the label or intercept the shipment.
 
-> **Try It Yourself (Zero Install / Free Templates)**
+> **Try it with sample data**
 > - **Live Browser Sandbox:** [Test in Dutifly Playground (play.dutifly.com)](https://play.dutifly.com/) *(simulated sample data, no login)*
-> - **Desktop App (macOS & Windows):** [Download Dutifly ($20 free trial credit, no card)](https://www.dutifly.com/en#start)
+> - [Dutifly Desktop](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64) includes $20 in trial credit, valid for 1 month, with no card required. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
 
 ## Request 2: "Where does my support ticket or return stand?"
 
@@ -53,14 +53,15 @@ Copying order numbers across all four tabs twenty times a morning slows response
 Once you sign into those sites inside Dutifly's built-in work browser, you can save your team's triage rules as a workflow:
 
 - Match each `Gmail` follow-up by order number against `Shopify` order details, `ShipStation` tracking, and the `Support tickets` and `Warehouse returns` tabs in `Google Sheets`.
-- When all records line up, save a `Gmail` **reply draft** quoting the verified status (without sending the email) so an agent can review and send in one click.
+- When the records agree, save an unsent reply in the mailbox so a support agent can check it before sending. Saving the draft changes the mailbox.
 - When a parcel has not arrived, quantities or SKUs conflict, or a ticket is already marked resolved, hold the thread in an exception list for human judgment instead of drafting a routine promise.
 
-After the run, offline Execution Replay on your computer shows the captured email, order status, sheet row, and prepared draft side by side without reopening all four websites.
+After the run, step through captured webpage snapshots in offline Execution Replay. Check the order number on the email, order, shipping label and warehouse record.
 
 ## Try it on the sample store workspace
 
-Open the shared [Dutifly Playground (`play.dutifly.com`)](https://play.dutifly.com/) workspace in your browser (keep real customer data out of the public demo), ask Dutifly to triage the sample address-change and support emails in `Gmail`, and open `Shopify`, `ShipStation`, and `Sheets` on the left to check its work. When you are ready to connect your own support and fulfillment tabs on Windows or Mac, [download Dutifly](https://www.dutifly.com/en#first-task) with $20 in free trial credit and start with read-only lookups and unsent drafts.
+Use the shared [Playground](https://play.dutifly.com/) with synthetic records only. For a reproducible local test, try the address-change and returns tasks in the [Accounting Operations Sandbox](https://github.com/dutifly/accounting-ops-sandbox).
+
 ---
 
 ## Frequently Asked Questions
@@ -71,7 +72,7 @@ Many teams batch-print carrier labels in ShipStation before fulfillment status s
 
 ### Will Dutifly automatically send replies to our customers?
 
-You control what it is allowed to do. You can instruct Dutifly to run a read-only lookup or save a reply draft in Gmail without sending, and pause any web form before Submit so a teammate reviews Execution Replay first.
+Ask for a read-only report if you do not want any changes. Saving an unsent draft is a write. Enable **Pause before Submit** for a live review just before final submission. Cancelling, rejecting or timing out ends the run. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
 
 ### Do we need engineering to integrate Gmail, Shopify, ShipStation, and Google Sheets?
 

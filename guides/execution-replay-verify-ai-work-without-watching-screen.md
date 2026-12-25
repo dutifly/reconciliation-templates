@@ -6,7 +6,7 @@ tags: ai, automation, productivity, testing
 canonical_url: https://www.dutifly.com/en/blog/execution-replay-verify-ai-work-without-watching-screen
 cover_image: https://www.dutifly.com/images/blog/execution-replay-verify-ai-work-without-watching-screen/cover-en.png
 ---
-**Direct Summary:** Suppose a supplier updates a charge after your morning check. Open that run in Dutifly's Execution Replay to see the amount the portal showed at the time. If the task edited Excel, you can compare the old and new cell values. If you asked Dutifly to stop before Submit, you can inspect the draft. Opening the replay reads local snapshots without reloading the site, calling a model API, or submitting the form.
+Suppose a supplier updates a charge after your morning check. Open that Dutifly run in Execution Replay to see the amount the portal showed at the time. Live submission review happens separately during the run.
 
 ---
 
@@ -20,43 +20,49 @@ For the person whose name goes on the work, that completion message leaves three
 2. Across a 400-row spreadsheet, which four cells actually changed, and what was in them before?
 3. On the two drafted web forms, do the purchase order number, units, delivery date, and attached `BOL.pdf` match the source records before anyone clicks `Submit`?
 
-Watching a shared cursor click around for ten minutes gives back none of the time automation was supposed to save. Reading raw execution logs or reopening every portal tab by hand takes just as long. **Execution Replay** gives you a direct offline sign-off view on your computer instead.
+Execution Replay lets you inspect evidence from a Dutifly run offline. It cannot reconstruct earlier work in other tools.
 
 ## 2. The three records inside Execution Replay
 
-After each run, Dutifly saves three reviewable records locally on your computer:
+The available records depend on which pages, spreadsheets and documents the task used.
 
 ### 1. Captured portal rows from the moment the run executed
 
-Whenever a task checks or flags a record on a connected website, Execution Replay keeps a snapshot of the captured portal row.
+Open the relevant step to check its captured webpage snapshot.
 
 At 9 a.m., the portal showed a `$120` discrepancy. By 3 p.m., the amount on the live website had changed. Opening the morning replay still shows the original `$120` row as it appeared at 9 a.m., so you do not waste half an hour wondering whether your workbook was wrong.
 
 ### 2. Before-and-after Excel cell comparisons
 
-When a run writes flagged variances or status notes into a local `.xlsx` workbook, Execution Replay lists the changed cells with their old values beside their new values, paired with the captured portal row behind each edit.
+Dutifly edits a local `.xlsx` working copy. Export creates a new file and leaves the original untouched. In replay, check the previous and updated values for the cells the run changed.
 
-### 3. Form drafts paused before `Submit`
+### 3. Full PDF previews
 
-When preparing a web form such as a shortage claim from `Disputed-POs.xlsx` and a signed `BOL.pdf`, you can instruct Dutifly to fill the draft and **pause before `Submit`**. In Execution Replay, you verify the purchase order, units, delivery date, and attachment offline before returning to the portal to submit.
+Switch to the step that read `BOL.pdf`. Open the full preview and check the purchase order and delivery date. Locate the relevant page yourself.
 
-> **Try It Yourself (Zero Install / Free Templates)**
+### Reviewing a live submission
+
+Enable **Pause before Submit** for a live review just before final submission. Cancelling, rejecting or timing out ends the run. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
+
+Dutifly marks unfinished runs as `incomplete`. Dutifly never automatically retries pending writes or writes with an unknown outcome. Check the destination before deciding whether to resubmit.
+
+> **Try it with sample data**
 > - **Live Browser Sandbox:** [Try Dutifly Playground (play.dutifly.com)](https://play.dutifly.com/) *(simulated sample data, no login)*
-> - **Desktop App (macOS & Windows):** [Download Dutifly ($20 free trial credit, no card)](https://www.dutifly.com/en#start)
+> - [Dutifly Desktop](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64) includes $20 in trial credit, valid for 1 month, with no card required. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
 
 ## 3. Comparing three ways to check finished AI work
 
 | Sign-off question | Watching a live desktop assistant | Checking run summaries & logs (coding agents) | Offline Execution Replay (Dutifly) |
 | :--- | :--- | :--- | :--- |
 | **Can you use your computer while it runs?** | Shared-cursor tools occupy your mouse while clicking | Runs in the background while you work | Runs in an isolated built-in work browser; your main mouse stays free |
-| **How do you audit a 20-item batch?** | Watch live on screen or check screenshots kept in chat | Read tool logs, check generated scripts, or spot-check tabs manually | Inspect captured portal rows, before-and-after cell values, and paused drafts |
+| **How do you audit a 20-item batch?** | Watch live on screen or check screenshots kept in chat | Read tool logs, check generated scripts, or spot-check tabs manually | Step through captured pages, full PDF previews and cell changes |
 | **Clear without reading code?** | Visual, though fast page switches are easy to miss | Spreadsheet updates made via ad-hoc scripts may require checking the code or sheet | Shows changed cells and source rows directly in plain business terms |
 | **What if a portal figure changes later?** | Depends on whether that row appeared in a retained screenshot | Depends on whether the run archived raw page rows locally | Preserves the portal row snapshot captured during that run |
 | **What happens when you open the review?** | Navigating the live portal carries normal misclick risk | Reading logs does not touch live portals | Reads local snapshots offline without reloading sites or submitting forms |
 
 ## 4. Separating live execution from offline review
 
-During a run, model providers process the relevant page content and task inputs needed for the active step (never used for model training, and Dutifly servers do not retain your files or webpage text).
+During a run, the configured cloud model API receives the webpage, spreadsheet and document fields needed for the active step over an encrypted connection. Dutifly does not retain that content or use it for training. Providers apply their own API policies.
 
 When you open a saved Execution Replay afterward, **Dutifly reads only the snapshots stored on your computer.** Opening a replay never refreshes the business portal, never calls a model API, never repeats the task, and never submits a paused form.
 
@@ -64,14 +70,15 @@ When you open a saved Execution Replay afterward, **Dutifly reads only the snaps
 
 To test how Dutifly checks records across multiple web apps before installing anything, open the shared [Dutifly Playground (`play.dutifly.com`)](https://play.dutifly.com/) in your browser (use built-in sample data only) and compare its summary against the simulated apps on the left.
 
-To inspect **offline Execution Replay snapshots, before-and-after Excel cell values, and drafts paused before `Submit`** on your own daily portals, [download Dutifly for Windows or Mac](https://www.dutifly.com/en#first-task) with $20 in free trial credit and no card required.
+For a first [desktop run](https://www.dutifly.com/en), compare one invoice with a read-only portal lookup. Inspect the captured amount afterward.
+
 ---
 
 ## Frequently Asked Questions
 
 ### Is Execution Replay a screen recording video?
 
-No. Scrubbing through a twelve-minute video of twenty portal lookups takes almost as long as doing the work yourself, and fast tab switches make small numbers easy to miss. Execution Replay organizes each run into an offline review view on your computer showing captured portal rows, before-and-after Excel cell values, and drafts paused before Submit.
+No. After a run, open offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay) to step through captured webpage snapshots, switch to full previews of PDFs read during the task and compare before-and-after cell values in the working copy. Reviewing these records offline uses no credits.
 
 ### Can opening Execution Replay reload a website or submit a form by accident?
 
@@ -83,7 +90,7 @@ Execution Replay keeps the portal row snapshot captured when the task ran. If th
 
 ### How do I start safely on a production portal?
 
-Specify what the task may change in your instructions. Start with a read-only check that leaves both the portal and your workbook untouched. When recording exceptions, write to a copy of your local file, and for web forms instruct Dutifly to pause before Submit so you decide whether to submit after checking Execution Replay.
+Start with a read-only check that leaves both the portal and workbook untouched. Enable `Pause before Submit` for live review before a final submission. Verify earlier saved drafts directly on the site.
 
 ---
 

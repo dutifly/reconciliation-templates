@@ -6,7 +6,7 @@ tags: automation, ai, architecture, webdev
 canonical_url: https://www.dutifly.com/en/blog/no-api-portals-learned-actions-vs-rpa-and-screen-clicking
 cover_image: https://www.dutifly.com/images/blog/no-api-portals-learned-actions-vs-rpa-and-screen-clicking/cover-en.png
 ---
-**Direct Summary:** When a work portal has no API, first check whether a web data connector supports its sign-in method for simple table imports. For tasks that involve navigating detail pages or filling out web forms from local PDFs, you can compare desktop RPA, screen-based agents, and Dutifly. In Dutifly, you sign in inside its built-in work browser, use structured site actions, and review paused drafts offline in Execution Replay.
+When a portal has no API, check whether a connector supports your sign-in method for simple table imports. For detail pages and forms, compare how each tool handles authentication, website changes and review. Dutifly uses internal actions for connected sites in its own work browser.
 
 ---
 
@@ -30,15 +30,15 @@ Desktop RPA tools let you record or configure browser and desktop flows, define 
 
 Computer-use agents navigate interfaces from visual screenshots or live desktop streams without upfront selector engineering. Some share your active desktop cursor, while others run in a separate environment. For repeat back-office work, check how sign-in handoffs work and whether you can inspect captured source records and form fields afterward without watching the entire run live.
 
-> **Try It Yourself (Zero Install / Free Templates)**
+> **Try it with sample data**
 > - **Live Browser Sandbox:** [Explore Dutifly Playground (play.dutifly.com)](https://play.dutifly.com/) *(simulated sample data, no login)*
-> - **Desktop App (macOS & Windows):** [Download Dutifly ($20 free trial credit, no card)](https://www.dutifly.com/en#start)
+> - [Dutifly Desktop](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64) includes $20 in trial credit, valid for 1 month, with no card required. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
 
 ## How Dutifly approaches a no-API work website
 
 ### 1. Sign in and verify inside the built-in work browser
 
-Open the portal inside Dutifly's built-in work browser on Windows or Mac. You sign in with your own account and complete any two-factor authentication, SMS code, or CAPTCHA the website requests. Access stays within your own user permissions and the website's policies.
+Open the portal inside Dutifly's built-in work browser on macOS (Apple silicon) and Windows (x64). You sign in with your own account and complete any two-factor authentication, SMS code, or CAPTCHA the website requests. Access stays within your own user permissions and the website's policies.
 
 ### 2. Inspect available site operations
 
@@ -51,8 +51,8 @@ Portal redesigns can still affect saved operations: if a partner updates its web
 In your task instructions, set the boundary that matches the job:
 
 - **Read-only summary**: Ask Dutifly to read shipment statuses or open tickets and report exceptions without changing the website or local files.
-- **Write to a local file copy**: Ask it to write follow-up notes or exception lists into a copy of a local file while leaving your original untouched.
-- **Pause web forms before `Submit`**: Ask it to fill out the claim or request form using your local `PDF` and pause on the review screen before `Submit`.
+- **Write to a local file copy.** Dutifly edits a local `.xlsx` working copy. Export creates a new file and leaves the original untouched.
+- **Review the final submission.** Enable **Pause before Submit** for a live review just before final submission. Cancelling, rejecting or timing out ends the run. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
 
 ## Comparing the four approaches
 
@@ -61,11 +61,12 @@ In your task instructions, set the boundary that matches the job:
 | How do I read or fill pages? | Import tables through a supported connector | Record or configure an automated flow | Ask the agent to navigate the interface | Use structured actions saved for the connected site |
 | What happens at sign-in? | Depends on the connector and supported auth method | Depends on the configured flow and handoff steps | Depends on session setup and live handoff support | You complete requested verification in the built-in work browser |
 | What if the page changes? | Check whether the query still returns expected fields | Review and update affected selectors and steps | Verify that the agent still identifies the right controls | Recheck saved site actions and verify captured records |
-| How do I review before sign-off? | Inspect the query steps and imported table | Inspect logs, files, or screenshots configured in the flow | Check which screenshots and action records are retained | Open offline Execution Replay to check source rows, file edits, and paused drafts |
+| How do I review before sign-off? | Inspect the query steps and imported table | Inspect logs, files, or screenshots configured in the flow | Check which screenshots and action records are retained | Enable `Pause before Submit` for live review. Check captured evidence offline after a run. |
 
 ## Start with one read-only lookup
 
-To explore connected site actions without installing software, open the shared [Dutifly Playground](https://play.dutifly.com/) workspace and browse the sample apps (use built-in sample data only). When you are ready to try one of your own daily portals on Windows or Mac, [download Dutifly](https://www.dutifly.com/en#first-task) ($20 free trial credit, no card required), run a read-only summary first, and inspect the captured records in Execution Replay before drafting forms.
+Explore simulated actions in the shared [Playground](https://play.dutifly.com/) with built-in samples only. Begin with a read-only lookup on your own portal. After a run, open offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay) to step through captured webpage snapshots, switch to full previews of PDFs read during the task and compare before-and-after cell values in the working copy.
+
 ---
 
 ## Frequently Asked Questions
@@ -84,7 +85,7 @@ Any browser or UI automation can be affected when a website changes its layout, 
 
 ### How do I prevent unwanted edits or accidental form submissions on a live portal?
 
-Specify what the task is allowed to change in your instructions. Start with a read-only check that leaves the website and your files untouched. When saving lists, write to a copy of a local file, and for web forms instruct Dutifly to pause before Submit so you can inspect the draft in Execution Replay first.
+Ask for a read-only check first. For a live form, enable `Pause before Submit` and review the final submission. Dutifly marks unfinished runs as `incomplete`. Dutifly never automatically retries pending writes or writes with an unknown outcome. Check the destination before deciding whether to resubmit.
 
 ---
 

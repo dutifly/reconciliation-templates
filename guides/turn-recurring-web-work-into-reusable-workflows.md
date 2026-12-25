@@ -6,7 +6,7 @@ tags: ai, workflow, nocode, productivity
 canonical_url: https://www.dutifly.com/en/blog/turn-recurring-web-work-into-reusable-workflows
 cover_image: https://www.dutifly.com/images/blog/turn-recurring-web-work-into-reusable-workflows/cover-en.png
 ---
-**Direct Summary:** Describe a recurring web or file routine once in plain English inside Dutifly and add any exception rules in the sidebar, with no code or flowcharts. For example, ask it to check delivery status before drafting a customer follow-up and hold delayed orders for your judgment. Once the first result checks out, review the steps and save the workflow on your computer so future runs apply those rules to current records.
+Describe a recurring web or file routine once in plain English inside Dutifly and add any exception rules in the sidebar, with no code or flowcharts. For example, ask it to check delivery status before drafting a customer follow-up and hold delayed orders for your judgment. Once the first result checks out, review the steps and save the workflow on your computer so future runs apply those rules to current records.
 
 ---
 
@@ -28,9 +28,9 @@ After you walk Dutifly through a task once and add any exception rules in the si
 
 In our [three-round consistency study across 22 selected unstable Toolathlon tasks](https://www.dutifly.com/en/blog/reusable-workflows-agent-consistency), one software-and-document task required extracting the exact prompt templates used in a codebase and inserting them into a paper appendix. Without a saved workflow, the baseline agent passed twice and then picked `qwen25-math-cot` from an evaluation script example on round three instead of `qwen-boxed` specified in the project README. Saving explicit steps to check the README source first and verify the written appendix against the source template brought three-round passes from 8/22 with baseline Toolathlon Agent to 22/22 with Dutifly workflow reuse under `gpt-6.1-sol` at low reasoning effort.
 
-> **Try It Yourself (Zero Install / Free Templates)**
+> **Try it with sample data**
 > - **Live Browser Sandbox:** [Open Dutifly Playground (play.dutifly.com)](https://play.dutifly.com/) *(simulated sample data, no login)*
-> - **Desktop App (macOS & Windows):** [Download Dutifly ($20 free trial credit, no card)](https://www.dutifly.com/en#start)
+> - [Dutifly Desktop](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64) includes $20 in trial credit, valid for 1 month, with no card required. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
 
 ## Does a saved workflow recalculate when new inputs change?
 
@@ -48,13 +48,18 @@ Neither follow-up prompt mentioned priority rules or balance caps. When `P-W01` 
 
 ## Pairing connected site actions with your saved rules
 
-Connected site actions define what Dutifly can do on each website, such as reading inbox threads, checking `ShipStation` labels, or saving an email draft (you can browse those actions in the shared [Dutifly Playground](https://play.dutifly.com/) demo using built-in sample data). Your saved workflow specifies the order of checks, which edge cases to hold, and where to pause before `Submit` or sending.
+Connected site actions define the available operations. The saved workflow records which checks to perform and which cases need human judgment. Enable **Pause before Submit** for a live review just before final submission. Cancelling, rejecting or timing out ends the run. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
+
+New schedules automatically approve structured workflow writes by default. Choose manual approval in advanced settings for individual review. Keep the app running and the computer awake and online.
+
+Dutifly marks unfinished runs as `incomplete`. Dutifly never automatically retries pending writes or writes with an unknown outcome. Check the destination before deciding whether to resubmit.
 
 To try this on one of your own weekly routines:
 
-1. [Download Dutifly for Windows or Mac](https://www.dutifly.com/en#first-task) ($20 free trial credit on registration, no card required) and connect two tabs you check together every week.
+1. [Download Dutifly](https://www.dutifly.com/en) and connect two sites you check together every week.
 2. Start with a read-only summary or unsent drafts, and verify the captured source records in offline Execution Replay.
 3. Add one or two of your real hold conditions in the sidebar and save the workflow for next week's batch.
+
 ---
 
 ## Frequently Asked Questions
@@ -73,7 +78,7 @@ Dutifly runs web steps inside its built-in work browser. If a site asks you to s
 
 ### Where are my saved workflows and personal rules stored?
 
-Your saved workflows, learned site capabilities, and personal rules stay on your computer. Dutifly does not store them in its cloud. During a run, cloud model services process only the page and file context needed for the active step, and that data is never used for model training.
+Saved workflows, learned site capabilities and personal rules stay on your device. During a run, the configured cloud model API receives the webpage, spreadsheet and document fields needed for the active step over an encrypted connection. Dutifly does not retain that content or use it for training. Providers apply their own API policies.
 
 ---
 

@@ -6,7 +6,7 @@ tags: ai, automation, productivity, webdev
 canonical_url: https://www.dutifly.com/en/blog/why-turning-websites-into-cli-still-matters
 cover_image: https://www.dutifly.com/images/blog/why-turning-websites-into-cli-still-matters/cover-en.png
 ---
-**Direct Summary:** Agents like Codex, ChatGPT Skydive, and Browser Use already navigate websites and read tables well on their own. Turning websites into CLI-style actions in Dutifly matters when filling out multi-field web forms. A CLI action exposes the form's exact fields and accepted formats, while a saved local workflow keeps your team's field rules, such as which ID belongs in Ref #, where to pull values, when to leave conflicting units blank, and when to pause before Submit for offline Execution Replay review.
+For a claim form, a team needs to agree on which identifier belongs in `Ref #` and how to handle conflicting units. Dutifly uses internal actions with structured fields and saves the team’s decisions in a local workflow. These actions operate inside the product.
 
 ---
 
@@ -25,7 +25,7 @@ Dutifly splits that context into two reusable local layers:
 1. **Website-to-CLI actions**: Connecting a portal converts its read operations (such as reading cart items or order details) and form inputs into structured parameters, so the model works against defined fields rather than raw page widgets.
 2. **Saved workflow rules**: You tell Dutifly once in plain English which record supplies each field and when to pause, and save those instructions locally in a reusable workflow.
 
-On the next form, those two layers carry the field context for you. You can type one short request (`"Draft the shortage claim from BOL.pdf and pause before Submit"` or `"Turn the items in my cart into a purchase draft"`) without retyping ten field rules.
+For the next claim, ask for a draft from `BOL.pdf` using the saved rules. Enable **Pause before Submit** for a live review just before final submission. Cancelling, rejecting or timing out ends the run. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
 
 ## 2. The document says 12 cartons. The form asks for units.
 
@@ -33,11 +33,11 @@ Reading a table tolerates minor ambiguity; filling a quantity or amount box does
 
 Suppose your signed bill of lading (`BOL.pdf`) shows `12 cartons` delivered, while the portal's `Quantity` field asks for `individual units`. Unless the pack size per carton is confirmed, entering `12` records the wrong claim quantity.
 
-When the form's inputs are exposed as explicit parameters and your team saves a plain-English rule in the workflow (`"If the proof lists cartons and the form asks for units, leave the quantity for me"`), the run fills the confirmed PO number and delivery date, leaves the quantity field for your review, and pauses before `Submit`.
+If the signed proof lists cartons and the form asks for individual units, use a rule that leaves the quantity blank and flags the claim for your review. Check the purchase order and delivery date on the live form.
 
-> **Try It Yourself (Zero Install / Free Templates)**
+> **Try it with sample data**
 > - **Live Browser Sandbox:** [Open Dutifly Playground (play.dutifly.com)](https://play.dutifly.com/) *(simulated sample data, no login)*
-> - **Desktop App (macOS & Windows):** [Download Dutifly ($20 free trial credit, no card)](https://www.dutifly.com/en#start)
+> - [Dutifly Desktop](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64) includes $20 in trial credit, valid for 1 month, with no card required. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
 
 ## 3. Helping teammates fill twenty-field portals without a manual or a terminal
 
@@ -49,17 +49,18 @@ A new operations, purchasing, or support teammate can spend half an hour checkin
 | **Typing required to fill a form** | Repeat field meanings, dropdown choices, and pause instructions in chat | Short plain-English prompt; CLI fields and saved rules supply context |
 | **Handling unit or field conflicts** | Interprets terse labels and dynamic inputs on the fly | Follows saved field mappings and leaves flagged unit mismatches for review |
 | **Onboarding non-technical staff** | Teammate still has to know each field's rule to prompt accurately | Zero terminal commands and no memorizing field manuals |
-| **Checking before submission** | Watch the live screen during entry or check the live form afterward | Pauses before `Submit`; inspect offline snapshots of source records and drafted fields in Execution Replay before submitting on the portal |
+| **Checking before submission** | Watch live during entry or check the form afterward | Enable `Pause before Submit` and check the live form before final submission |
 
 (Developer-oriented tools like Codex and Browser Use also let engineering teams script custom tools or project instruction files; Dutifly gives non-technical business teams that structured field discipline inside a desktop app with zero code or CLI commands.)
 
-When a portal updates a form or adds a required field, run one draft paused before `Submit` and inspect the fields in offline Execution Replay before resuming routine work.
+When a portal adds a required field, test the form with sample data and review the field mapping again. After a run, open offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay) to step through captured webpage snapshots, switch to full previews of PDFs read during the task and compare before-and-after cell values in the working copy.
 
 ## 4. Try the browser workspace, then test a real form on your computer
 
 Open the shared [Dutifly Playground (`play.dutifly.com`)](https://play.dutifly.com/) in your browser to test how Dutifly works across connected sample apps before installing anything. Use built-in sample data only: other visitors share this public workspace, and it resets after five minutes of inactivity.
 
-To try drafting a multi-field form on your own daily portals on Windows or Mac, [download Dutifly](https://www.dutifly.com/en#first-task) with $20 in free trial credit and no card required, save your field rules once, and inspect your first paused draft in Execution Replay.
+On your own portal, begin with a read-only check. Dutifly marks unfinished runs as `incomplete`. Dutifly never automatically retries pending writes or writes with an unknown outcome. Check the destination before deciding whether to resubmit.
+
 ---
 
 ## Frequently Asked Questions
@@ -70,7 +71,7 @@ For opening a portal, navigating menus, and summarizing a table, tools like Code
 
 ### Where do company-specific field rules come from: the CLI action or the user?
 
-Both work together. Connecting a site in Dutifly turns its recurring read operations and form fields into structured parameters. Your team supplies company conventions once in plain language, such as using the PO number for Ref #, pulling items from a shopping cart or delivery dates from a signed bill of lading, leaving Quantity blank when units differ, and pausing before Submit. Dutifly saves those rules locally in your workflow for future runs.
+Both work together. The connected action describes the fields. A saved workflow can specify which purchase order supplies `Ref #`, where to find the delivery date and when to flag conflicting units. Enable `Pause before Submit` separately for live review.
 
 ### Does 'turning a website into a CLI' mean non-technical staff have to use a terminal?
 
@@ -78,7 +79,7 @@ No. Teammates never open a terminal or type command flags. The CLI structure sit
 
 ### What happens when a portal changes its form layout or adds required fields?
 
-Portal updates or new required inputs can affect saved operations. When a website changes a form, run one test draft paused before Submit and verify the captured fields in offline Execution Replay before resuming regular runs.
+After a portal change, check the available actions and verify the new field mapping with sample data. Enable `Pause before Submit` to review the final submission live.
 
 ---
 

@@ -1,12 +1,12 @@
 ---
-title: "Line-by-Line Amazon Shortage Claims & 3PL Invoice Audits: Pre-Submit Verification With Execution Replay"
+title: "Amazon shortage claims and 3PL invoice audits, from live review to offline replay"
 published: false
-description: "How US e-commerce ops and finance teams cross-check 3PL freight bills, prepare shortage claims in Amazon Vendor Central, and review the saved drafts offline before submission."
+description: "Check freight charges, review a claim live before submission and inspect the captured evidence afterward."
 tags: ecommerce, automation, excel, ai
 canonical_url: https://www.dutifly.com/en/blog/amazon-shortage-claims-3pl-invoice-audits-replay
 cover_image: https://www.dutifly.com/images/blog/amazon-shortage-claims-3pl-invoice-audits-replay/cover-en.png
 ---
-**Summary:** 3PL freight overcharges and retailer shortage deductions eat directly into contribution margin, yet filing line-by-line disputes across portals, Excel sheets, and signed BOL PDFs is slow and high-stakes. Dutifly fills each claim draft from your local records, pauses before Submit, and saves an offline Execution Replay so operators can verify every field first.
+Start with the shipment ID and the signed bill of lading. Use the contract to check freight charges, then verify the purchase order, quantity and attached proof before submitting a dispute.
 
 ---
 
@@ -17,7 +17,7 @@ If you run operations or finance for a US brand, you probably already have catal
 The margin leaks happen in the messy exceptions those tools never touch:
 
 - **3PL billing overcharges:** Weekly fulfillment spreadsheets where billed dimensional weight or accessorial surcharges disagree with actual shipped weights in your WMS or carrier portal.
-- **Retailer shortage and chargeback claims:** Amazon Vendor Central or wholesale portals deducting thousands of dollars for "short-shipped" cartons even when your signed Bill of Lading (`POD-Signed-BOL.pdf`) proves full delivery.
+- **Retailer shortage and chargeback claims.** A signed bill of lading can document a carton handoff. Check the receipt and the unit count separately before challenging a deduction.
 
 Disputing those line items requires opening the portal, matching PO numbers against your local Excel sheet, pulling delivery dates and carton counts from PDF proofs, filling out a web dispute form, uploading the right attachment, and double-checking every field before hitting Submit.
 
@@ -25,40 +25,40 @@ Disputing those line items requires opening the portal, matching PO numbers agai
 
 Submitting a dispute with the wrong PO reference, wrong unit count, or wrong attached PDF can get a valid claim permanently rejected. Because of that risk, most teams either do every line manually or sit over an AI agent's shoulder watching every field get typed.
 
-Watching an agent click for twenty minutes defeats the point of automation. What ops leads actually need is **asynchronous execution paired with pre-submit verification**.
+Watching an agent click for twenty minutes defeats the point of automation. Review the prepared claim on the live portal before you submit.
 
-## Workflow 1: Read-only 3PL freight bill audit
+## Workflow 1. Check the freight bill without changing the portal
 
-Start by connecting your fulfillment or 3PL portal once inside Dutifly's isolated desktop work browser, then run a read-only audit against your weekly freight bill:
+Sign in to the fulfillment portal through the separate work browser. Complete any 2FA and CAPTCHA prompts yourself. Dutifly edits a local `.xlsx` working copy. Export creates a new file and leaves the original untouched.
 
-> "Cross-check June-3PL-Freight-Bill.xlsx against actual shipped order weights in our connected fulfillment portal, list every overcharged shipment in Overcharges.xlsx, and attach captured webpage row snapshots in Execution Replay."
+> Match each billed shipment in `June-3PL-Freight-Bill.xlsx` to the fulfillment record by shipment ID. Flag weight differences and duplicate surcharges in the working copy. Leave portal records unchanged.
 
-When the run finishes, open Execution Replay offline to see each flagged shipment's captured portal row next to the calculated overcharge in `Overcharges.xlsx`. You have exact line-item proof ready to export before emailing your account rep.
+Check the billed weight against the contracted divisor and rounding rules before treating a difference as an overcharge. After a run, open offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay) to step through captured webpage snapshots, switch to full previews of PDFs read during the task and compare before-and-after cell values in the working copy.
 
-## Workflow 2: Amazon Vendor Central shortage dispute drafts paused before submit
+## Workflow 2. Review a shortage claim in Amazon Vendor Central
 
-For high-stakes portal submissions, keep the final click strictly under human sign-off:
+Enable **Pause before Submit** for a live review just before final submission. Cancelling, rejecting or timing out ends the run. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
 
-> "Match the shortage rows in Disputed-POs.xlsx against our connected Vendor Central portal, fill the dispute draft fields with delivery dates from our local BOL PDFs, and stop on the review screen before clicking Submit so I can verify via Execution Replay."
+> Match each shortage in `Disputed-POs.xlsx` to its purchase order. Draft the dispute using the delivery date from the signed bill of lading. Flag any difference between cartons and units for my review.
 
-![Execution Replay showing captured webpage rows, Excel diffs, and draft paused before submit](https://www.dutifly.com/images/home/hero-task-en-poster.png)
+![Dutifly workflow and review example](https://www.dutifly.com/images/home/hero-task-en-poster.png)
 
-Here is what Execution Replay lets you inspect offline in seconds before anything goes live:
+During live review, check three details before approving the final submission.
 
-1. **Source match:** The exact PO row from `Disputed-POs.xlsx` and delivery date extracted from your local BOL PDF.
-2. **Draft paused before submit:** A local snapshot of the filled portal dispute form and attached proof file, stopped before `Submit Dispute`.
-3. **One-click release after review:** Because Execution Replay reads local snapshots on your disk, reviewing drafts never reloads the live portal or triggers a duplicate submission.
+1. Match the PO reference in the draft to the workbook and the signed bill of lading.
+2. Verify that the claim uses the requested unit of measure.
+3. Confirm the delivery date and open the attached file to check its header.
 
-Once your review cadence is working on one portal, save the workflow locally so next week's freight bill or shortage batch runs with the exact same thresholds and sign-off stops.
+Dutifly marks unfinished runs as `incomplete`. Dutifly never automatically retries pending writes or writes with an unknown outcome. Check the destination before deciding whether to resubmit.
 
 ---
 
-> **Try It Yourself (Zero Install / Free Templates)**
+> **Try it with sample data**
 > - **Free 3PL DIM & Surcharge Calculator:** [Audit 139 vs. 166 DIM Divisors & Girth Cliffs](https://www.dutifly.com/tools/freight-dim-weight-surcharge-checker) *(no CSV or login, 0 bytes uploaded)*
 > - **Free FBA Inbound & Ledger Checker:** [Compare FBA Shipments vs. Inventory Ledger Detailed View](https://www.dutifly.com/tools/fba-inbound-discrepancy-checker) *(0% fee, 0 bytes uploaded)*
 > - **Live Browser Sandbox:** [Open Live Sandbox (play.dutifly.com)](https://play.dutifly.com/) *(simulated sample data, no login)*
-> - **Free Excel Workbook:** [Download 3PL Freight Audit (.xlsx)](https://www.dutifly.com/templates/3PL-Freight-DIM-Weight-Audit.xlsx) *(no email gate)*
-> - **Desktop App (macOS & Windows):** [Download Dutifly ($20 free trial credit, no card)](https://www.dutifly.com/en#start)
+> - **Free Excel Workbook:** [Download 3PL Freight Audit (.xlsx)](../workbooks/3PL-Freight-DIM-Weight-Audit.xlsx) *(no email gate)*
+> - [Dutifly Desktop](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64) includes $20 in trial credit, valid for 1 month, with no card required. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
 
 ---
 
