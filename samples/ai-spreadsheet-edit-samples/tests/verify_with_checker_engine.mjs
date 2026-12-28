@@ -14,7 +14,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
-const deepEqualRealmSafe = (a, b, msg) => deepEqualRealmSafe(JSON.parse(JSON.stringify(a)), JSON.parse(JSON.stringify(b)), msg);
+const deepEqualRealmSafe = (a, b, msg) => assert.deepStrictEqual(JSON.parse(JSON.stringify(a)), JSON.parse(JSON.stringify(b)), msg);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
