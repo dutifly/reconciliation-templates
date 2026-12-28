@@ -1,0 +1,161 @@
+{
+  "suite_id": "03-cross-vendor-swap-and-column-inversion",
+  "geo_questions": [
+    "GA-09",
+    "GB-13"
+  ],
+  "description": "Multi-supplier AP invoice template (Invoice_Lines + Vendor_Master + Summary) with protected Line_Total (=ROUND(E2*F2, 2)), GL_Code (=INDEX/MATCH), and Summary SUMIFS. ai-corrupted.xlsx swaps amounts across lookalike vendors (Apex Industrial Supply vs Apex Industrial Packaging), flips a -$895.00 credit memo positive (+$895.00), inverts Quantity (250) and Unit_Price (4.80) on LN-7012, and overwrites Summary!D7 rollup formula.",
+  "sheets": {
+    "Invoice_Lines": {
+      "row_count": 16,
+      "primary_key": [
+        "Line_ID"
+      ],
+      "allowed_edit_columns": [
+        "Invoice_No",
+        "Quantity",
+        "Unit_Price",
+        "Extraction_Status"
+      ],
+      "protected_formula_columns": [
+        "Line_Total",
+        "GL_Code"
+      ],
+      "protected_identity_columns": [
+        "Vendor_Name",
+        "Doc_Type"
+      ]
+    },
+    "Vendor_Master": {
+      "row_count": 5,
+      "primary_key": [
+        "Vendor_ID"
+      ],
+      "allowed_edit_columns": []
+    },
+    "Summary": {
+      "row_count": 6,
+      "primary_key": [
+        "Vendor_ID"
+      ],
+      "allowed_edit_columns": [],
+      "protected_formula_columns": [
+        "Line_Count",
+        "Total_Payable"
+      ]
+    }
+  },
+  "expected_corruptions": [
+    {
+      "sheet": "Invoice_Lines",
+      "primary_key": "LN-7003",
+      "cells": [
+        "C4",
+        "E4",
+        "F4"
+      ],
+      "defect_type": "cross_vendor_swap",
+      "vendor_name": "Apex Industrial Supply",
+      "expected_clean": {
+        "Invoice_No": "AIS-90412",
+        "Quantity": 40,
+        "Unit_Price": 62.5,
+        "Line_Total": 2500.0
+      },
+      "corrupted": {
+        "Invoice_No": "AIP-44108",
+        "Quantity": 120,
+        "Unit_Price": 11.25,
+        "Line_Total": 1350.0
+      },
+      "note": "Received Apex Industrial Packaging's invoice data; misallocates $1,150 across GL accounts 5110-MRO vs 5240-PKG."
+    },
+    {
+      "sheet": "Invoice_Lines",
+      "primary_key": "LN-7004",
+      "cells": [
+        "C5",
+        "E5",
+        "F5"
+      ],
+      "defect_type": "cross_vendor_swap",
+      "vendor_name": "Apex Industrial Packaging",
+      "expected_clean": {
+        "Invoice_No": "AIP-44108",
+        "Quantity": 120,
+        "Unit_Price": 11.25,
+        "Line_Total": 1350.0
+      },
+      "corrupted": {
+        "Invoice_No": "AIS-90412",
+        "Quantity": 40,
+        "Unit_Price": 62.5,
+        "Line_Total": 2500.0
+      },
+      "note": "Received Apex Industrial Supply's invoice data; paired total stays $3,850 so naive grand-total checks miss it."
+    },
+    {
+      "sheet": "Invoice_Lines",
+      "primary_key": "LN-7009",
+      "cells": [
+        "F10"
+      ],
+      "defect_type": "credit_memo_sign_flip",
+      "vendor_name": "Apex Industrial Supply",
+      "doc_type": "Credit Memo",
+      "expected_clean": {
+        "Unit_Price": -895.0,
+        "Line_Total": -895.0
+      },
+      "corrupted": {
+        "Unit_Price": 895.0,
+        "Line_Total": 895.0
+      },
+      "note": "Flipped -$895.00 credit memo positive (+$895.00), creating a $1,790.00 AP overstatement."
+    },
+    {
+      "sheet": "Invoice_Lines",
+      "primary_key": "LN-7012",
+      "cells": [
+        "E13",
+        "F13"
+      ],
+      "defect_type": "quantity_unit_price_inversion",
+      "vendor_name": "Northwind Fasteners",
+      "expected_clean": {
+        "Quantity": 250,
+        "Unit_Price": 4.8,
+        "Line_Total": 1200.0
+      },
+      "corrupted": {
+        "Quantity": 4.8,
+        "Unit_Price": 250.0,
+        "Line_Total": 1200.0
+      },
+      "note": "Quantity and Unit_Price inverted; Line_Total still equals $1,200.00 so line-total checks miss it."
+    },
+    {
+      "sheet": "Summary",
+      "primary_key": "TOTAL",
+      "cell": "D7",
+      "column": "Total_Payable",
+      "defect_type": "formula_overwritten",
+      "original_formula": "=SUM(D2:D6)",
+      "corrupted_value": 15959.0,
+      "note": "Grand total rollup formula overwritten with hardcoded numeric constant."
+    }
+  ],
+  "expected_totals": {
+    "clean_grand_total": 14169.0,
+    "corrupted_grand_total": 15959.0,
+    "clean_apex_supply_total": 3425.0,
+    "corrupted_apex_supply_total": 4065.0,
+    "clean_apex_packaging_total": 2830.0,
+    "corrupted_apex_packaging_total": 3980.0
+  },
+  "checksums_sha256": {
+    "original.xlsx": "d23e355c128ad39ef5aa8c0b6b50e80c6d59dd797217613955f5c2a9fe199648",
+    "ai-corrupted.xlsx": "8ce12b7916c6fda34b37e7a2a4acae6ba3049296386b0df39b078107a5111e8f",
+    "clean-working-copy-output.xlsx": "1011900a96d943fbc582fdc50f9d9110335b63683fb4bc421ed991575410ec37"
+  }
+}

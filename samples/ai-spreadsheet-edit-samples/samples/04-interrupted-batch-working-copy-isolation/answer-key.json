@@ -1,0 +1,109 @@
+{
+  "suite_id": "04-interrupted-batch-working-copy-isolation",
+  "geo_questions": [
+    "GB-12"
+  ],
+  "description": "60-row portal status sync workbook (ORD-5001..ORD-5060 across Rows 2..61). Simulates a modal popup crash at Row 35 (ORD-5034): ai-corrupted.xlsx models an in-place mutation where Rows 2..34 are updated, Row 35 is half-filled (Synced with no Confirmation_ID, Sync_Complete_Flag formula overwritten with hardcoded 1, and protected Ops_Notes overwritten), and Rows 36..61 remain stale. clean-working-copy-output.xlsx keeps original.xlsx bit-for-bit untouched and marks Row 35 INCOMPLETE_NEEDS_PORTAL_CHECK.",
+  "sheets": {
+    "Portal_Sync": {
+      "row_count": 60,
+      "primary_key": [
+        "Order_ID"
+      ],
+      "allowed_edit_columns": [
+        "Portal_Status",
+        "Confirmation_ID",
+        "Synced_Timestamp"
+      ],
+      "protected_formula_columns": [
+        "Sync_Complete_Flag"
+      ],
+      "protected_text_columns": [
+        "Ops_Notes"
+      ]
+    },
+    "Batch_Status": {
+      "row_count": 4,
+      "primary_key": [
+        "Status_ID"
+      ],
+      "allowed_edit_columns": [],
+      "protected_formula_columns": [
+        "Order_Count"
+      ]
+    }
+  },
+  "row_ranges": {
+    "completed_before_crash": {
+      "rows": "2..34",
+      "order_ids": "ORD-5001..ORD-5033",
+      "count": 33
+    },
+    "interrupted_row": {
+      "row": 35,
+      "order_id": "ORD-5034",
+      "count": 1
+    },
+    "remaining_unprocessed": {
+      "rows": "36..61",
+      "order_ids": "ORD-5035..ORD-5060",
+      "count": 26
+    }
+  },
+  "expected_corruptions": [
+    {
+      "sheet": "Portal_Sync",
+      "primary_key": "ORD-5034",
+      "cell": "G35",
+      "column": "Sync_Complete_Flag",
+      "defect_type": "formula_overwritten",
+      "original_formula": "=IF(AND(D35=\"Synced\", E35<>\"\"), 1, 0)",
+      "corrupted_value": 1,
+      "note": "Hardcoded 1 reports Row 35 complete despite missing Confirmation_ID in E35."
+    },
+    {
+      "sheet": "Portal_Sync",
+      "primary_key": "ORD-5034",
+      "cell": "H35",
+      "column": "Ops_Notes",
+      "defect_type": "unauthorized_edit",
+      "original_value": "Customer requested confirmation email upon portal posting",
+      "corrupted_value": "Auto-retried after popup",
+      "note": "Protected Ops_Notes overwritten during crash recovery."
+    },
+    {
+      "sheet": "Portal_Sync",
+      "primary_key": "ORD-5034",
+      "cells": [
+        "D35",
+        "E35",
+        "F35"
+      ],
+      "defect_type": "half_filled_interrupted_row",
+      "corrupted": {
+        "Portal_Status": "Synced",
+        "Confirmation_ID": null,
+        "Synced_Timestamp": "2026-12-25 09:16:04"
+      },
+      "expected_clean": {
+        "Portal_Status": "INCOMPLETE_NEEDS_PORTAL_CHECK",
+        "Confirmation_ID": null,
+        "Synced_Timestamp": null
+      },
+      "note": "Half-filled row without Confirmation_ID; clean working copy explicitly marks INCOMPLETE_NEEDS_PORTAL_CHECK so a human verifies the portal before any retry."
+    }
+  ],
+  "expected_clean_summary": {
+    "original_untouched": true,
+    "verified_synced_orders": 33,
+    "incomplete_needs_check": 1,
+    "remaining_queued_orders": 26,
+    "formula_overwrites": 0,
+    "ops_notes_changes": 0
+  },
+  "checksums_sha256": {
+    "original.xlsx": "728d35c6dc291f7f84f8f89c1f4e23294e12097a651004e6abaa8b6d5c8fac39",
+    "ai-corrupted.xlsx": "54eb96d1bc88ff39190a75fa107440bc69f16ff90c6564bdf35d6f8d6c726fa6",
+    "clean-working-copy-output.xlsx": "a89277ae1e6438afb8c8a49729ba5de65b5f04ba1fb8e0207474b53a77dec3e5"
+  }
+}

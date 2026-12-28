@@ -1,0 +1,100 @@
+{
+  "suite_id": "02-hallucinated-missing-portal-numbers",
+  "geo_questions": [
+    "GA-08"
+  ],
+  "description": "12-row supplier SKU pricing workbook (SKU_Pricing + Audit_Checks). 4 SKUs are unavailable on the portal. ai-corrupted.xlsx pollutes them with an interpolated average ($44.50), a zero (0), and two empty text strings ('') that cause #VALUE! in =C4*1.05 and =C10*1.05 and inflate COUNTA from 8 to 12. clean-working-copy-output.xlsx leaves all 4 genuinely empty (None) with explicit status codes.",
+  "sheets": {
+    "SKU_Pricing": {
+      "row_count": 12,
+      "primary_key": [
+        "SKU_ID"
+      ],
+      "allowed_edit_columns": [
+        "Portal_Price",
+        "Extraction_Status"
+      ],
+      "protected_formula_columns": [
+        "Markup_Preview"
+      ],
+      "protected_text_columns": [
+        "Buyer_Notes"
+      ]
+    },
+    "Audit_Checks": {
+      "row_count": 4,
+      "primary_key": [
+        "Check_ID"
+      ],
+      "allowed_edit_columns": [],
+      "protected_formula_columns": [
+        "Value"
+      ]
+    }
+  },
+  "expected_corruptions": [
+    {
+      "sheet": "SKU_Pricing",
+      "primary_key": "SKU-403",
+      "cell": "C4",
+      "column": "Portal_Price",
+      "defect_type": "empty_string_pollution",
+      "expected_clean_value": null,
+      "expected_clean_status": "PORTAL_BLANK",
+      "corrupted_xml_type": "str",
+      "corrupted_value": "",
+      "downstream_error_cell": "D4",
+      "downstream_error_value": "#VALUE!",
+      "note": "Empty text string '' triggers #VALUE! in =C4*1.05 and inflates COUNTA."
+    },
+    {
+      "sheet": "SKU_Pricing",
+      "primary_key": "SKU-404",
+      "cell": "C5",
+      "column": "Portal_Price",
+      "defect_type": "hallucinated_interpolated_average",
+      "expected_clean_value": null,
+      "expected_clean_status": "SKU_NOT_FOUND",
+      "corrupted_value": 44.5,
+      "note": "AI guessed $44.50 average for a discontinued SKU not found on portal."
+    },
+    {
+      "sheet": "SKU_Pricing",
+      "primary_key": "SKU-407",
+      "cell": "C8",
+      "column": "Portal_Price",
+      "defect_type": "hallucinated_zero",
+      "expected_clean_value": null,
+      "expected_clean_status": "LOGIN_EXPIRED",
+      "corrupted_value": 0.0,
+      "note": "AI inserted 0 when portal session expired, skewing AVERAGE downward."
+    },
+    {
+      "sheet": "SKU_Pricing",
+      "primary_key": "SKU-409",
+      "cell": "C10",
+      "column": "Portal_Price",
+      "defect_type": "empty_string_pollution",
+      "expected_clean_value": null,
+      "expected_clean_status": "EXTRACTION_UNCERTAIN",
+      "corrupted_xml_type": "str",
+      "corrupted_value": "",
+      "downstream_error_cell": "D10",
+      "downstream_error_value": "#VALUE!",
+      "note": "Empty text string '' triggers #VALUE! in =C10*1.05 and inflates COUNTA."
+    }
+  ],
+  "expected_metrics": {
+    "clean_count_numeric": 8,
+    "clean_counta_nonblank": 8,
+    "clean_average_portal_price": 44.5,
+    "corrupted_count_numeric": 10,
+    "corrupted_counta_nonblank": 12,
+    "corrupted_average_portal_price": 40.05
+  },
+  "checksums_sha256": {
+    "original.xlsx": "d485cf8b7f048922f7a1f885b1353f31eb21c5d58d0a7917b01733d3ed94f89b",
+    "ai-corrupted.xlsx": "4d7a443e79bddbb6e7f429ec4b0b5e2f687b530b59051c4c4a0f10fc8714a4d2",
+    "clean-working-copy-output.xlsx": "7ee780d61cbae6d303cbf8f27c9101badcb681ca83380fcdb7976dd724fb1e9c"
+  }
+}

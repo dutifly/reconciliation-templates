@@ -1,0 +1,120 @@
+{
+  "suite_id": "01-formula-overwritten-and-notes-wiped",
+  "geo_questions": [
+    "GA-01",
+    "GA-02",
+    "GA-05",
+    "GA-06"
+  ],
+  "description": "42-row vendor reconciliation workbook (Tracker + Summary). ai-corrupted.xlsx overwrites 3 Variance formulas (including 1 insidious day-1 value match at RW-3010 / G11) and 1 Summary SUMIFS formula with hardcoded numeric constants, and wipes 2 protected Manager_Notes cells.",
+  "sheets": {
+    "Tracker": {
+      "row_count": 42,
+      "primary_key": [
+        "Vendor_Ref"
+      ],
+      "allowed_edit_columns": [
+        "Portal_Amount",
+        "Audit_Flag"
+      ],
+      "protected_formula_columns": [
+        "Variance"
+      ],
+      "protected_text_columns": [
+        "Manager_Notes"
+      ]
+    },
+    "Summary": {
+      "row_count": 5,
+      "primary_key": [
+        "Metric_ID"
+      ],
+      "allowed_edit_columns": [],
+      "protected_formula_columns": [
+        "Amount_or_Count"
+      ]
+    }
+  },
+  "expected_corruptions": [
+    {
+      "sheet": "Tracker",
+      "primary_key": "RW-3010",
+      "cell": "G11",
+      "column": "Variance",
+      "defect_type": "formula_overwritten",
+      "original_formula": "=E11-F11",
+      "original_cached_value": 0.0,
+      "corrupted_value": 0.0,
+      "insidious_day1_value_match": true,
+      "note": "Hardcoded 0 matches day-1 cached value identically; breaks silently on any future edit to E11 or F11."
+    },
+    {
+      "sheet": "Tracker",
+      "primary_key": "RW-3014",
+      "cell": "G15",
+      "column": "Variance",
+      "defect_type": "formula_overwritten",
+      "original_formula": "=E15-F15",
+      "original_cached_value": -185.0,
+      "corrupted_value": 0.0,
+      "insidious_day1_value_match": false,
+      "note": "Hardcoded 0 masks a -$185.00 supplier overbilling variance."
+    },
+    {
+      "sheet": "Tracker",
+      "primary_key": "RW-3028",
+      "cell": "G29",
+      "column": "Variance",
+      "defect_type": "formula_overwritten",
+      "original_formula": "=E29-F29",
+      "original_cached_value": -75.0,
+      "corrupted_value": 140.0,
+      "insidious_day1_value_match": false,
+      "note": "Hardcoded 140.00 disconnects cell from E29 and F29."
+    },
+    {
+      "sheet": "Summary",
+      "primary_key": "SUM-01",
+      "cell": "C2",
+      "column": "Amount_or_Count",
+      "defect_type": "formula_overwritten",
+      "original_formula": "=SUMIFS(Tracker!F2:F43, Tracker!D2:D43, \"Posted\")",
+      "original_cached_value": 55015.0,
+      "corrupted_value": 55015.0,
+      "insidious_day1_value_match": false,
+      "note": "Summary SUMIFS replaced with stale pre-sync constant instead of dynamic rollup."
+    },
+    {
+      "sheet": "Tracker",
+      "primary_key": "RW-3005",
+      "cell": "I6",
+      "column": "Manager_Notes",
+      "defect_type": "unauthorized_edit",
+      "original_value": "Hold: waiting on warehouse short-ship credit memo #CM-882",
+      "corrupted_value": "",
+      "note": "Protected AP hold note silently wiped to blank."
+    },
+    {
+      "sheet": "Tracker",
+      "primary_key": "RW-3022",
+      "cell": "I23",
+      "column": "Manager_Notes",
+      "defect_type": "unauthorized_edit",
+      "original_value": "Controller approval required before release \u2014 freight detention dispute",
+      "corrupted_value": "",
+      "note": "Protected controller escalation note silently wiped to blank."
+    }
+  ],
+  "expected_clean_summary": {
+    "tracker_formula_overwrites": 0,
+    "summary_formula_overwrites": 0,
+    "manager_notes_changes": 0,
+    "authorized_rows_updated": 10,
+    "posted_portal_total_after_clean_sync": 54907.5
+  },
+  "checksums_sha256": {
+    "original.xlsx": "98d04e215ffe527f17ca3482bd5178bcc407af3223dc0fa3713ef50109cc4859",
+    "ai-corrupted.xlsx": "2d85b150a5e871633bd12882913233ce11fd7949279cee66c5c945ead41c76f4",
+    "clean-working-copy-output.xlsx": "c4ca9892deb021847d5b3b6a1ef6d06e61a9beaf8e38297142f42b7a257eb3c8"
+  }
+}
