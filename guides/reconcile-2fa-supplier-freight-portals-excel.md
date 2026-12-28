@@ -64,4 +64,4 @@ Dutifly edits a local `.xlsx` working copy. Export creates a new file and leaves
 
 ---
 
-*Originally published at [https://www.dutifly.com/en/blog/reconcile-2fa-supplier-freight-portals-excel](https://www.dutifly.com/en/blog/reconcile-2fa-supplier-freight-portals-excel).*
+*Local files, isolated browser sessions, saved workflows, and offline Execution Replays stay on disk; active desktop steps process required page and file fields over encrypted cloud LLM APIs (excluded from model training; Dutifly servers retain no files or webpage text). Originally published at [https://www.dutifly.com/en/blog/reconcile-2fa-supplier-freight-portals-excel](https://www.dutifly.com/en/blog/reconcile-2fa-supplier-freight-portals-excel).*

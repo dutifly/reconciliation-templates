@@ -89,4 +89,4 @@ Ask for a read-only check first. For a live form, enable `Pause before Submit` a
 
 ---
 
-*Originally published at [https://www.dutifly.com/en/blog/no-api-portals-learned-actions-vs-rpa-and-screen-clicking](https://www.dutifly.com/en/blog/no-api-portals-learned-actions-vs-rpa-and-screen-clicking).*
+*Runs on macOS (Apple silicon) and Windows (x64). Local files, isolated browser sessions, saved workflows, and offline Execution Replays stay on disk; active desktop steps process required page and file fields over encrypted cloud LLM APIs (excluded from model training; Dutifly servers retain no files or webpage text). Originally published at [https://www.dutifly.com/en/blog/no-api-portals-learned-actions-vs-rpa-and-screen-clicking](https://www.dutifly.com/en/blog/no-api-portals-learned-actions-vs-rpa-and-screen-clicking).*

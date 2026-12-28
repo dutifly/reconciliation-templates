@@ -44,4 +44,4 @@ Tell Dutifly, “If the signed document lists cartons but the portal asks for un
 
 ---
 
-*Originally published at [https://www.dutifly.com/en/blog/repeat-website-work-dutifly](https://www.dutifly.com/en/blog/repeat-website-work-dutifly).*
+*Local files, isolated browser sessions, saved workflows, and offline Execution Replays stay on disk; active desktop steps process required page and file fields over encrypted cloud LLM APIs (excluded from model training; Dutifly servers retain no files or webpage text). Originally published at [https://www.dutifly.com/en/blog/repeat-website-work-dutifly](https://www.dutifly.com/en/blog/repeat-website-work-dutifly).*

@@ -90,4 +90,4 @@ Yes. The shared public demo at play.dutifly.com includes simulated Gmail threads
 
 ---
 
-*Originally published at [https://www.dutifly.com/en/blog/customer-emails-shipping-changes-across-four-apps](https://www.dutifly.com/en/blog/customer-emails-shipping-changes-across-four-apps).*
+*Runs on macOS (Apple silicon) and Windows (x64). Local files, isolated browser sessions, saved workflows, and offline Execution Replays stay on disk; active desktop steps process required page and file fields over encrypted cloud LLM APIs (excluded from model training; Dutifly servers retain no files or webpage text). Originally published at [https://www.dutifly.com/en/blog/customer-emails-shipping-changes-across-four-apps](https://www.dutifly.com/en/blog/customer-emails-shipping-changes-across-four-apps).*

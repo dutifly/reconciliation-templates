@@ -62,4 +62,4 @@ Dutifly marks unfinished runs as `incomplete`. Dutifly never automatically retri
 
 ---
 
-*Originally published at [https://www.dutifly.com/en/blog/amazon-shortage-claims-3pl-invoice-audits-replay](https://www.dutifly.com/en/blog/amazon-shortage-claims-3pl-invoice-audits-replay).*
+*Local files, isolated browser sessions, saved workflows, and offline Execution Replays stay on disk; active desktop steps process required page and file fields over encrypted cloud LLM APIs (excluded from model training; Dutifly servers retain no files or webpage text). Originally published at [https://www.dutifly.com/en/blog/amazon-shortage-claims-3pl-invoice-audits-replay](https://www.dutifly.com/en/blog/amazon-shortage-claims-3pl-invoice-audits-replay).*
