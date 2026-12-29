@@ -4,6 +4,14 @@ Download macro-free Excel workbooks and synthetic CSV and XLSX files. Check purc
 
 **[Try the hosted Playground](https://play.dutifly.com/)** · **[Run the open-source benchmark](https://github.com/dutifly/accounting-ops-sandbox)** · **[Open the free checkers](https://www.dutifly.com/tools)**
 
+## Engineering guides and practice files
+
+- [Excel batch interruption safety matrix](guides/excel-batch-interruption-safety-matrix.md) · [45-shipment interruption sample](samples/mid-batch-interruption-row34/)
+- [Background browser and replay checks](guides/background-browser-replay-checks.md)
+- [Yardi Breeze month-end export controls](guides/yardi-breeze-month-end-property-export-control.md) · [24-file property close sample](samples/yardi-breeze-month-end-control/)
+- [AI workbook sign-off and portal source checks](guides/ai-workbook-edit-signoff-and-portal-source-checks.md)
+- [Sage AP, 3PL charges, Shopify payouts and invoice allocations](guides/sage-ap-3pl-and-shopify-payout-audit-workpapers.md)
+
 ## From a workbook to a multi-site reconciliation
 
 Start with a sample below. To test a browser or desktop agent, run the [Accounting Operations Sandbox](https://github.com/dutifly/accounting-ops-sandbox) locally. It includes simulated business systems, synthetic records and machine-readable reference answers. Match a payout to posted deposits by reference, check a return against the support log or reconcile a quarter for each of five accounting clients. To see Dutifly in action without installing software, use only sample data in the shared [Playground](https://play.dutifly.com/).
