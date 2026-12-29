@@ -6,6 +6,9 @@ Download macro-free Excel workbooks and synthetic CSV and XLSX files. Check purc
 
 ## Engineering guides and practice files
 
+- [Portal downloads by ID and submission timeout holds](guides/portal-batch-downloads-and-timeout-duplicate-prevention.md) · [120-ID ledger](samples/portal-batch-id-download-log/)
+- [Supplier PDF invoices in an existing Excel tracker](guides/varied-pdf-invoice-layouts-into-existing-excel-trackers.md) · [AP service period template](samples/supplier-pdf-invoice-tracker/)
+- [Work browser isolation for weekly 2FA and Excel updates](guides/isolated-work-browser-vs-everyday-chrome-profile-matrix.md)
 - [Excel batch interruption safety matrix](guides/excel-batch-interruption-safety-matrix.md) · [45-shipment interruption sample](samples/mid-batch-interruption-row34/)
 - [Background browser and replay checks](guides/background-browser-replay-checks.md)
 - [Yardi Breeze month-end export controls](guides/yardi-breeze-month-end-property-export-control.md) · [24-file property close sample](samples/yardi-breeze-month-end-control/)
