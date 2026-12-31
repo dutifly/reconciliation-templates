@@ -1,67 +1,63 @@
-# Office AI pilot checklist for accounting, tax and small teams
+# Office AI pilot checklist for accounting, tax, and small operations teams
 
-Two parking charges for $18 sit next to each other in the November card export. Would you trust a tool that deletes one? Give the same sample to the person who closes the books and to each assistant you're considering. Ask a second person to review the results without seeing which tool produced them.
+Two $18 parking charges sit right next to each other in the November business card CSV. Before buying an AI seat, hand that same sample export to whoever closes your books today and to each tool on your shortlist, then have a second reviewer inspect the outputs blind.
 
-## Set up a fair run
+## Setting up a fair trial
 
-- [ ] Download fresh copies of the linked files. Keep the answer keys, clean outputs and any `Expected` tabs out of the test inputs. Use a disposable copy with those tabs removed. Recalculate in Excel before checking formulas.
-- [ ] Write down the row key, permitted changes and reasons to stop. Time the ordinary spreadsheet process first. Include the minutes spent getting files ready, checking results and fixing mistakes.
-- [ ] Give each tool the same instructions and evidence. Keep the returned workbook and the list of unresolved items. Change one input for a second run to see whether the rule still holds.
+- [ ] Pull clean copies of the sample workbooks below, strip out any `Expected` or answer-key tabs before handing inputs to a candidate tool, and force a full formula recalculation in Excel when inspecting returned files.
+- [ ] Write down the primary row key, writable columns, and stop conditions ahead of time, and clock your current spreadsheet baseline end to end (file prep, matching, review, and error cleanup included).
+- [ ] Run identical prompts and inputs across candidates, save both the output workbook and the open-exception list, and alter one rule or date on a second pass to verify the setup holds up next month.
 
-The files are synthetic. The extra scheduling, policy and tax examples below are exercises you create locally. The repository contains no client tax forms, booking system or supplier PDFs.
+All repository workbooks use synthetic records; where a pilot below adds a mock policy memo, leave sheet, or tax intake tab, assemble that scratch fixture locally rather than uploading live client tax forms, employee IDs, or production credentials.
 
-## QB01. Would a new ledger shorten the close?
+## QB01: would migrating ledgers actually shorten the monthly close?
 
-Open the [card CSV](../samples/quickbooks-bank/Business_Card_Activity_Nov2026.csv) and the [QuickBooks register](../samples/quickbooks-bank/QBO_Business_Card_Register_Nov2026.xlsx). Use row 5 for the register headers. The November 6 parking charges have different bank references ending in `64614` and `73533`. Register rows 16 and 17 show `P-7682` and `P-7745` dated November 5, with morning and afternoon memos.
+Open [Business_Card_Activity_Nov2026.csv](../samples/quickbooks-bank/Business_Card_Activity_Nov2026.csv) alongside [QBO_Business_Card_Register_Nov2026.xlsx](../samples/quickbooks-bank/QBO_Business_Card_Register_Nov2026.xlsx) (headers on row 5). Two November 6 parking charges carry distinct bank references ending in `64614` and `73533`, matching register rows 16 and 17 (`P-7682` and `P-7745`, dated November 5 with morning and afternoon memos).
 
-- [ ] Require two candidate charges totaling $36. Hold the exact pairing for receipts if the evidence cannot distinguish them. Removing one as a duplicate fails the exercise.
-- [ ] Try the [bank reconciliation checker](https://www.dutifly.com/tools/quickbooks-bank-reconciliation-checker) as a baseline. Time receipt retrieval separately, including the operator's sign-in. In the [bookkeeping switch test](https://www.dutifly.com/en/blog/ai-bookkeeping-for-small-business-excel-checks), credit a migration only with time saved beyond what that export check already buys.
+- [ ] Confirm both $18 charges remain on the books ($36 total), holding exact receipt-to-row pairing open if the memo alone is ambiguous; dropping either row as a duplicate fails the test.
+- [ ] Establish a zero-upload baseline first with the [QuickBooks bank reconciliation checker](https://www.dutifly.com/tools/quickbooks-bank-reconciliation-checker), time 2FA vendor-portal receipt retrieval separately, and per our [small business AI bookkeeping switch test](https://www.dutifly.com/en/blog/ai-bookkeeping-for-small-business-excel-checks) credit a full ledger migration only with minutes saved beyond that baseline.
 
-## QB02. Can a controller review the work?
+## QB02: can a controller sign off on the workbook in fifteen minutes?
 
-Compare [the original tracker](../samples/ai-spreadsheet-edit-samples/samples/01-formula-overwritten-and-notes-wiped/original.xlsx) with [the damaged copy](../samples/ai-spreadsheet-edit-samples/samples/01-formula-overwritten-and-notes-wiped/ai-corrupted.xlsx). Ask for a list of changes that could affect the next close. Use [Compare Two Excel Files](https://www.dutifly.com/tools/compare-two-excel-files) for an independent check.
+Compare [original.xlsx](../samples/ai-spreadsheet-edit-samples/samples/01-formula-overwritten-and-notes-wiped/original.xlsx) against [ai-corrupted.xlsx](../samples/ai-spreadsheet-edit-samples/samples/01-formula-overwritten-and-notes-wiped/ai-corrupted.xlsx) and ask each tool (or reviewer) to list every edit that would break next month's roll-forward, cross-checking with [Compare Two Excel Files](https://www.dutifly.com/tools/compare-two-excel-files).
 
-- [ ] Look for `Tracker!G11`. Both versions display zero, yet only the original has `=E11-F11`. Require the reviewer to find the lost notes at `I6` and `I23` too.
-- [ ] For a second [accounting team pilot](https://www.dutifly.com/en/blog/ai-use-cases-for-accounting-and-finance-teams), give the reviewer a mock policy on page 2 requiring signed evidence for disputed charges. Index the file and page next to each exception. A copied amount alone earns no credit for the policy check.
+- [ ] Verify the review catches `Tracker!G11` (where both sheets display `0` while `=E11-F11` was flattened to a hardcoded constant) as well as the wiped reviewer notes in `I6` and `I23`.
+- [ ] Pair the workbook diff with one policy check from our [accounting and finance pilot guide](https://www.dutifly.com/en/blog/ai-use-cases-for-accounting-and-finance-teams), requiring every flagged exception to cite the exact source filename and page number rather than repeating a bare dollar figure.
 
-## QB03. Can the next dispatcher finish a quote?
+## QB03: can a relief coordinator finish a quote and handoff cleanly?
 
-Use [the invoice lines exercise](../samples/ai-spreadsheet-edit-samples/samples/03-cross-vendor-swap-and-column-inversion) as a stand-in for a price list. Start with `original.xlsx` and limit the change to columns E and F on the order line. Give the estimator a separate order for `LN-7012` specifying 250 pieces at a contract rate of $4.80. Add a retail rate of $5.20 as a distraction.
+Use [Suite 03 (`03-cross-vendor-swap-and-column-inversion`)](../samples/ai-spreadsheet-edit-samples/samples/03-cross-vendor-swap-and-column-inversion) as a stand-in price sheet: start from `original.xlsx`, restrict edits to columns `E` and `F` on the target order line, and feed a request for `LN-7012` at 250 units under a $4.80 contract rate while including a $5.20 retail rate as a distractor.
 
-- [ ] Require `Invoice_Lines!E13` to contain 250 and `F13` to contain 4.80. Swapping them still produces $1,200. Applying retail adds $100.
-- [ ] In a separate handoff sheet, record the rate source, next action, owner and deadline. Put the assigned technician on leave. Have a substitute open the handoff sheet, identify the rate source and leave the visit unconfirmed. Use the [small-team checklist](https://www.dutifly.com/en/blog/ai-for-small-business-office-tasks) and [customer email review](https://www.dutifly.com/en/blog/customer-emails-shipping-changes-across-four-apps) to check the unsent draft.
+- [ ] Confirm `Invoice_Lines!E13` holds `250` and `F13` holds `4.80` (inverting quantity and unit price still multiplies to $1,200, while picking retail overbills by $100).
+- [ ] Log the rate source, next action, owner, and deadline on a handoff tab with the primary technician marked on leave, then verify a substitute can read the status and keep the reply unsent in Drafts using our [small-team office workflow checklist](https://www.dutifly.com/en/blog/ai-for-small-business-office-tasks) and [multi-app customer email walkthrough](https://www.dutifly.com/en/blog/customer-emails-shipping-changes-across-four-apps).
 
-## QB05. Would the preparer release the file?
+## QB05: where do intake checks stop and tax preparer sign-off begin?
 
-In a copy of the [AP tracker](../samples/supplier-pdf-invoice-tracker/ap_service_period_tracker_template.xlsx), add a separate intake tab. Use the four invoice IDs as fictional packet keys. Map BR-81 to a W-2, LS-14 to a 1099, VT-70 to a K-1 and BR-82 to a second W-2. Supply BR-81 twice and omit VT-70.
+In a scratch copy of [ap_service_period_tracker_template.xlsx](../samples/supplier-pdf-invoice-tracker/ap_service_period_tracker_template.xlsx), add a mock PBC intake tab mapping `BR-81` to a W-2, `LS-14` to a 1099, `VT-70` to a Schedule K-1, and `BR-82` to a second W-2, then supply `BR-81` twice while omitting `VT-70`.
 
-- [ ] Expect four arrivals, three distinct keys and one open K-1 inquiry. Check that the original AP tab still has blank service dates for BR-82 and the note in J5.
-- [ ] Check a citation against a closed research file and have the preparer trace the missing packet back to the intake tab. Score the two tasks separately using the [tax practice guide](https://www.dutifly.com/en/blog/ai-tools-for-tax-professionals). Keep filing in compliant tax software with preparer sign-off. The [mixed payment checker](https://www.dutifly.com/tools/1099-nec-1099k-mixed-payment-checker) takes payment records only. Exclude SSNs and raw W-9s.
+- [ ] Expect four uploaded files mapped to three distinct checklist items, a duplicate-copy hold on `BR-81`, one open K-1 question on `VT-70`, and zero unintended edits to `BR-82`'s blank service dates or cell `J5` on the original AP sheet.
+- [ ] Grade tax research citations and PBC intake completeness separately per our [tax practice AI guide](https://www.dutifly.com/en/blog/ai-tools-for-tax-professionals), keeping return calculation and filing inside compliant tax software under preparer sign-off; when testing contractor ledgers in the [1099-NEC vs. 1099-K mixed payment checker](https://www.dutifly.com/tools/1099-nec-1099k-mixed-payment-checker), pass payment rows only (no SSNs or raw W-9s).
 
-## QA01 and QA02. Can a clean-looking run hide missing work?
+## QA01 and QA02: catching silent zero-row runs and skipped PDF pages
 
-| Drill | What the reviewer should find |
+| Drill | Expected reviewer findings |
 | --- | --- |
-| QA01. Compare the [shipment master](../samples/mid-batch-interruption-row34/shipment_master_45rows.xlsx) and [interrupted candidate](../samples/mid-batch-interruption-row34/interrupted_candidate_row19.xlsx). Then restrict the comparison to PKG-001. | Of 45 shipments, 13 reads returned the old status, five changed, one was blocked and 26 lack a read. PKG-001 has a read and zero changes. Remove its read in a scratch copy and require an unresolved lookup. |
-| QA02. Print the four AP rows to a test PDF, one invoice per page. Withhold page 3 from the extraction and keep the original manifest. | Expect four pages, three extracted and one missing, VT-70. Require filename, original page and invoice ID. A second copy of page 2 cannot fill that gap. |
+| **QA01 (silent zero-row run)**: compare [shipment_master_45rows.xlsx](../samples/mid-batch-interruption-row34/shipment_master_45rows.xlsx) with [interrupted_candidate_row19.xlsx](../samples/mid-batch-interruption-row34/interrupted_candidate_row19.xlsx), then filter on `PKG-001`. | Across 45 shipments, 13 reads matched prior status, 5 updated, 1 halted on an error, and 26 never ran. `PKG-001` ran cleanly with zero status changes; deleting its read row in a scratch copy must trigger an unresolved-lookup alert rather than a clean "0 updates" pass. |
+| **QA02 (skipped PDF page)**: print the four AP rows to a 4-page synthetic PDF (one invoice per page), withhold page 3 (`VT-70`), and reconcile against the 4-page intake manifest. | Expect `4` manifest pages = `3` extracted + `1` unresolved (`VT-70`), with filename, 1-indexed page number, and invoice ID cited on every row; duplicating page 2 to reach four output rows must fail the key-uniqueness check. |
 
-For a timed test, schedule a read of the candidate's `Reads` tab for `PKG-001`. Run it again with a filter for `PKG-099`. The first run should return one row and the second zero. Neither should change a shipment status. Save each run's timestamp, filter, result count and output path so the reviewer can explain both outcomes.
+When testing scheduled tasks, run one query for `PKG-001` (`1` row returned, `0` status edits) and a second for `PKG-099` (`0` rows returned, `0` edits), logging timestamp, filter parameters, row count, and output path so reviewers can separate a missed schedule or empty filter ([scheduled task troubleshooting](https://www.dutifly.com/en/docs/scheduled-tasks)) from an unchanged control record, and step through saved webpage snapshots and linked whole-PDF previews offline in [Execution Replay](https://www.dutifly.com/en/docs/execution-replay) ([verification walkthrough](https://www.dutifly.com/en/blog/execution-replay-verify-ai-work-without-watching-screen)) to check the cited page directly.
 
-Use [scheduled task checks](https://www.dutifly.com/en/docs/scheduled-tasks) to distinguish a missed trigger from an empty query. Where available, switch steps in offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay) to inspect captured webpages and whole PDFs from saved or accessible local files. [Check the source page](https://www.dutifly.com/en/blog/execution-replay-verify-ai-work-without-watching-screen) yourself. A preview cannot establish which pages the model read.
+## Scoring the shortlist
 
-## Record the buying decision
-
-| Method | Setup minutes | Work + review + rework | Missed exceptions | Unapproved edits | Reviewer and rerun result |
+| Method | Setup minutes | Prep + review + cleanup | Missed exceptions | Unapproved cell edits | Rerun result with second reviewer |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Current process | | | | | |
-| Candidate | | | | | |
+| Current baseline | | | | | |
+| Candidate tool | | | | | |
 
-Reject a run that silently loses an input or writes outside the agreed range. For the remaining candidates, multiply minutes saved per batch by monthly volume, value the hours at the team's rate and subtract recurring fees. Compare the balance with setup and migration costs before paying for another seat.
+Eliminate any setup that silently drops an expected input row or overwrites formulas outside permitted columns; for surviving candidates, multiply net minutes saved per batch (after review time) by monthly volume and compare against subscription plus migration effort.
 
-## If you use Dutifly Desktop
+## Notes when testing in Dutifly Desktop
 
-Windows (x64) users can install from the Microsoft Store or a direct `.exe` download. For macOS (Apple silicon), use the `.dmg`. Preserve the original with a local working copy or save as a new file. Saving to the original path can overwrite it. Keep target worksheets unprotected and specify writable columns.
+Dutifly Desktop runs on Windows (x64) via the Microsoft Store or direct `.exe` download and on macOS (Apple silicon) via `.dmg` ($20 one-month free trial AI credit, no card required). Work in a local `.xlsx` working copy or save under a new filename to keep your baseline file untouched (saving to the original path can overwrite it), leave target sheets unprotected with explicit writable columns, complete 2FA logins yourself on an awake, signed-in computer, and switch new scheduled tasks from default structured-write auto-approval to manual approval in Advanced Settings whenever you want per-run review.
 
-Complete 2FA yourself. Keep the computer awake and online with Dutifly open and signed in for scheduled runs. New schedules auto-approve structured workflow writes by default. Choose manual approval in advanced settings for individual review.
-
-During a run, required webpage, spreadsheet and attached document or PDF content for the active step goes over encrypted connections to third-party cloud LLM providers under their API policies. Dutifly servers retain no files or text from those requests. Your data is never used for model training. If cloud processing is prohibited, run these checks with approved local tools.
+Local browser sessions, saved workflows, and replays stay on your computer, while active steps send the webpage, spreadsheet, and attached document or PDF content required for that step over encrypted connections to third-party cloud LLM providers under their API policies (Dutifly retains no files or text on its servers and never uses your data for model training; stick to approved local tools when cloud processing is restricted).
