@@ -22,11 +22,15 @@ Open **Execution Replay** and pick a flagged invoice. Compare the captured numbe
 
 > Match each shipment in `June-3PL-Freight-Bill.xlsx` to the fulfillment portal by shipment ID. Compare billed weight with shipped weight and check for duplicate surcharges. Write the exceptions to `Overcharges.xlsx`. Leave the portal unchanged.
 
-A higher billed weight can reflect dimensional pricing. Check the weight basis and surcharge description before disputing a charge. Dutifly edits a local `.xlsx` working copy. Export creates a new file and leaves the original untouched. After a run, open offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay) to step through captured webpage snapshots, switch to full previews of PDFs read during the task and compare before-and-after cell values in the working copy.
+A higher billed weight can reflect dimensional pricing. Check the weight basis and surcharge description before disputing a charge.
+
+Use a local `.xlsx` working copy or save as a new file to preserve the original. Saving to the original path can overwrite it. Keep the target worksheet unprotected and specify the row IDs and writable columns.
+
+In offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay), switch steps to review captured webpages and compare cell values before and after a change. Whole-PDF previews require a saved or accessible linked file.
 
 ## 3. Prepare a shortage claim
 
-Enable **Pause before Submit** for a live review just before final submission. Cancelling, rejecting or timing out ends the run. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
+Enable **Pause before Submit** for a live review just before final submission. Rejecting or canceling stops that write. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
 
 > Match each shortage in `Disputed-POs.xlsx` to its purchase order in Vendor Central. Use the delivery date and carton count from the signed `BOL.pdf` on my computer. Attach the PDF and pause on the review screen before Submit.
 
@@ -34,14 +38,16 @@ Compare the draft with the signed bill of lading. Does the purchase order match?
 
 ## Save a rule for the next batch
 
-Tell Dutifly, “If the signed document lists cartons but the portal asks for units, leave the quantity blank and flag the claim for me.” Save the rule locally with **Workflow Memory** so it applies to the next batch of files.
+Tell Dutifly, "If the signed document lists cartons but the portal asks for units, leave the quantity blank and flag the claim for me." Save the rule locally with **Workflow Memory** so it applies to the next batch of files.
 
 ---
 
 > **Try it with sample data**
-> - **Live Browser Sandbox:** [Try Dutifly Playground (play.dutifly.com)](https://play.dutifly.com/) *(simulated sample data, no login)*
-> - [Dutifly Desktop](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64) includes $20 in trial credit, valid for 1 month, with no card required. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
+> - **Live Browser Sandbox:** [Try Dutifly Playground (play.dutifly.com)](https://play.dutifly.com) *(simulated sample data, no login)*
+> - [Dutifly Desktop](https://www.dutifly.com/en) is available for Windows (x64) via the Microsoft Store or direct `.exe` download and macOS (Apple silicon) via `.dmg`. The $20 trial credit lasts one month and requires no card. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
 
 ---
 
-*Local files, isolated browser sessions, saved workflows, and offline Execution Replays stay on disk; active desktop steps process required page and file fields over encrypted cloud LLM APIs (excluded from model training; Dutifly servers retain no files or webpage text). Originally published at [https://www.dutifly.com/en/blog/repeat-website-work-dutifly](https://www.dutifly.com/en/blog/repeat-website-work-dutifly).*
+Files, isolated work browser sessions, saved workflows and replays stay on your computer. During a run, Dutifly sends required webpage, spreadsheet and attached document or PDF content for the active step over encrypted connections to third-party cloud LLM providers. Providers apply their own API data policies. Dutifly servers retain no files or text from these requests. Your data is never used for model training.
+
+*Originally published at [https://www.dutifly.com/en/blog/repeat-website-work-dutifly](https://www.dutifly.com/en/blog/repeat-website-work-dutifly).*

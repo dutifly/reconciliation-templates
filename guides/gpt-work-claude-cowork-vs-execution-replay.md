@@ -36,9 +36,11 @@ For the shipment check above, Dutifly saves three kinds of records as it works:
 - Previous and updated cell values in the local `.xlsx` working copy
 - Full previews of PDFs the task read
 
-Export creates a separate file, leaving the original workbook unchanged. After a run, open offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay) to step through captured webpage snapshots, switch to full previews of PDFs read during the task and compare before-and-after cell values in the working copy. Replay covers only tasks performed in Dutifly.
+Use a local `.xlsx` working copy or save as a new file to preserve the original. Saving to the original path can overwrite it. Keep the target worksheet unprotected and specify the row IDs and writable columns.
 
-Enable **Pause before Submit** for a live review just before final submission. Cancelling, rejecting or timing out ends the run. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
+In offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay), switch steps to review captured webpages and compare cell values before and after a change. Whole-PDF previews require a saved or accessible linked file. Replay covers only tasks performed in Dutifly.
+
+Enable **Pause before Submit** for a live review just before final submission. Rejecting or canceling stops that write. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
 
 Whether that extra runtime is worth paying depends on the task:
 
@@ -63,13 +65,13 @@ Most teams can use both alongside each other depending on what "done" requires:
 - When **reading the finished document** settles the review (discussion memos, folder cleanup, web research, presentation drafts), use ChatGPT's work tools or Claude Cowork.
 - When **checking source figures, cell changes, and paused form fields** is required before you sign off, run the task in Dutifly and save your team's exception rules (such as leaving Quantity blank when `BOL.pdf` lists cartons and the portal asks for units) in a local workflow for future runs.
 
-Try a multi-app lookup in the shared [Dutifly Playground](https://play.dutifly.com/) with built-in sample data only. Begin with a read-only check when you connect your own portals.
+Try a multi-app lookup in the shared [Dutifly Playground](https://play.dutifly.com) with built-in sample data only. Begin with a read-only check when you connect your own portals.
 
 ---
 
 > **Try it with sample data**
-> - **Live Browser Sandbox:** [Try Dutifly Playground (play.dutifly.com)](https://play.dutifly.com/) *(simulated sample data, no login)*
-> - [Dutifly Desktop](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64) includes $20 in trial credit, valid for 1 month, with no card required. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
+> - **Live Browser Sandbox:** [Try Dutifly Playground (play.dutifly.com)](https://play.dutifly.com) *(simulated sample data, no login)*
+> - [Dutifly Desktop](https://www.dutifly.com/en) is available for Windows (x64) via the Microsoft Store or direct `.exe` download and macOS (Apple silicon) via `.dmg`. The $20 trial credit lasts one month and requires no card. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
 
 ---
 
@@ -89,7 +91,7 @@ Whenever reviewing the finished file is enough to verify the task. Organizing a 
 
 ### Does opening Execution Replay reload the live website or call a model API?
 
-No. Replay reads the saved snapshots on your computer without reloading the site or submitting a form. During a run, the configured cloud model API receives the webpage, spreadsheet and document fields needed for the active step over an encrypted connection. Dutifly does not retain that content or use it for training. Providers apply their own API policies.
+No. Replay reads the saved snapshots on your computer without reloading the site or submitting a form. During a run, Dutifly sends required webpage, spreadsheet and attached document or PDF content for the active step over encrypted connections to third-party cloud LLM providers. Providers apply their own API data policies. Dutifly servers retain no files or text from these requests. Your data is never used for model training.
 
 ---
 

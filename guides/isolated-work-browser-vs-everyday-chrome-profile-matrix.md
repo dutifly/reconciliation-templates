@@ -20,13 +20,13 @@ Suppose two branches both download `weekly.csv`. A second Chrome profile separat
 
 1. Use the work browser to sign in. Complete 2FA or CAPTCHA yourself. Reuse a valid work session only while the portal permits it. If challenged next Friday, stop and authenticate again.
 2. Read the branch code and week ending date from the report. Match both to one tracker row. If a prior week's file appears, stop before changing any cells.
-3. In Dutifly, compare the captured portal step with the workbook change in offline Execution Replay. Verify the old amount and the proposed amount. Undo reaches only the immediately preceding save. Export leaves the original untouched on disk.
+3. In Dutifly, compare the captured portal step with the workbook change in offline Execution Replay. Verify the old amount and the proposed amount. Single-step undo covers eligible edits from the immediately preceding save. Use a local `.xlsx` working copy or save as a new file to preserve the original. Saving to the original path can overwrite it. Keep the target worksheet unprotected and specify the row IDs and writable columns.
 4. Close the work session if policy requires it. Retain the evidence only as long as your team allows.
 
 ## What leaves the laptop during a run?
 
-Your local disk holds files, working copies, saved workflows, isolated browser sessions and offline Execution Replay archives. During active runs, only the page, table or document context required by the current step travels over encrypted connections to configured cloud LLM APIs. Dutifly does not retain this context or use it for training. Review provider terms before handling sensitive records.
+Files, isolated work browser sessions, saved workflows and replays stay on your computer. During a run, Dutifly sends required webpage, spreadsheet and attached document or PDF content for the active step over encrypted connections to third-party cloud LLM providers. Providers apply their own API data policies. Dutifly servers retain no files or text from these requests. Your data is never used for model training.
 
-Dutifly Desktop is available for macOS (Apple silicon) and Windows (x64). The $20 free trial credits are valid for 1 month with no card required.
+Dutifly Desktop is available for Windows (x64) via the Microsoft Store or direct `.exe` download and macOS (Apple silicon) via `.dmg`. The $20 free trial credits are valid for 1 month with no card required.
 
 See [security boundaries](https://www.dutifly.com/en/security?utm_source=github&utm_medium=referral&utm_campaign=desktop_20261229&utm_content=v2_42), [work sessions and 2FA](https://www.dutifly.com/en/docs/2fa-sessions?utm_source=github&utm_medium=referral&utm_campaign=desktop_20261229&utm_content=v2_42) and [a comparison of portal and Excel workflows](https://www.dutifly.com/en/blog/claude-for-excel-chrome-vs-dutifly-2fa-portals?utm_source=github&utm_medium=referral&utm_campaign=desktop_20261229&utm_content=v2_42).

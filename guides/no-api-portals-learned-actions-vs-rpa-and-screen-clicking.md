@@ -31,8 +31,8 @@ Desktop RPA tools let you record or configure browser and desktop flows, define 
 Computer-use agents navigate interfaces from visual screenshots or live desktop streams without upfront selector engineering. Some share your active desktop cursor, while others run in a separate environment. For repeat back-office work, check how sign-in handoffs work and whether you can inspect captured source records and form fields afterward without watching the entire run live.
 
 > **Try it with sample data**
-> - **Live Browser Sandbox:** [Explore Dutifly Playground (play.dutifly.com)](https://play.dutifly.com/) *(simulated sample data, no login)*
-> - [Dutifly Desktop](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64) includes $20 in trial credit, valid for 1 month, with no card required. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
+> - **Live Browser Sandbox:** [Explore Dutifly Playground (play.dutifly.com)](https://play.dutifly.com) *(simulated sample data, no login)*
+> - [Dutifly Desktop](https://www.dutifly.com/en) is available for Windows (x64) via the Microsoft Store or direct `.exe` download and macOS (Apple silicon) via `.dmg`. The $20 trial credit lasts one month and requires no card. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
 
 ## How Dutifly approaches a no-API work website
 
@@ -42,7 +42,7 @@ Open the portal inside Dutifly's built-in work browser on macOS (Apple silicon) 
 
 ### 2. Inspect available site operations
 
-Once a website is connected, Dutifly lists the operations available on that site in the left sidebar. For example, in the shared [Dutifly Playground (`play.dutifly.com`)](https://play.dutifly.com/) demo (use sample data only), ShipStation lists 9 actions (such as reading orders awaiting shipment, inspecting recent labels, and editing unshipped addresses) and Gmail lists 11 actions (such as finding threads, downloading attachments, and saving reply drafts). Your saved workflow combines those actions with local PDFs and spreadsheets.
+Once a website is connected, Dutifly lists the operations available on that site in the left sidebar. For example, in the shared [Dutifly Playground (`play.dutifly.com`)](https://play.dutifly.com) demo (use sample data only), ShipStation lists 9 actions (such as reading orders awaiting shipment, inspecting recent labels, and editing unshipped addresses) and Gmail lists 11 actions (such as finding threads, downloading attachments, and saving reply drafts). Your saved workflow combines those actions with local PDFs and spreadsheets.
 
 Portal redesigns can still affect saved operations: if a partner updates its web form or table layout, recheck the site's actions and verify captured records on a read-only run first.
 
@@ -51,8 +51,8 @@ Portal redesigns can still affect saved operations: if a partner updates its web
 In your task instructions, set the boundary that matches the job:
 
 - **Read-only summary**: Ask Dutifly to read shipment statuses or open tickets and report exceptions without changing the website or local files.
-- **Write to a local file copy.** Dutifly edits a local `.xlsx` working copy. Export creates a new file and leaves the original untouched.
-- **Review the final submission.** Enable **Pause before Submit** for a live review just before final submission. Cancelling, rejecting or timing out ends the run. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
+- **Write to a local file copy.** Use a local `.xlsx` working copy or save as a new file to preserve the original. Saving to the original path can overwrite it. Keep the target worksheet unprotected and specify the row IDs and writable columns.
+- **Review the final submission.** Enable **Pause before Submit** for a live review just before final submission. Rejecting or canceling stops that write. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
 
 ## Comparing the four approaches
 
@@ -65,7 +65,7 @@ In your task instructions, set the boundary that matches the job:
 
 ## Start with one read-only lookup
 
-Explore simulated actions in the shared [Playground](https://play.dutifly.com/) with built-in samples only. Begin with a read-only lookup on your own portal. After a run, open offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay) to step through captured webpage snapshots, switch to full previews of PDFs read during the task and compare before-and-after cell values in the working copy.
+Explore simulated actions in the shared [Playground](https://play.dutifly.com) with built-in samples only. Begin with a read-only lookup on your own portal. In offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay), switch steps to review captured webpages and compare cell values before and after a change. Whole-PDF previews require a saved or accessible linked file.
 
 ---
 
@@ -89,4 +89,6 @@ Ask for a read-only check first. For a live form, enable `Pause before Submit` a
 
 ---
 
-*Runs on macOS (Apple silicon) and Windows (x64). Local files, isolated browser sessions, saved workflows, and offline Execution Replays stay on disk; active desktop steps process required page and file fields over encrypted cloud LLM APIs (excluded from model training; Dutifly servers retain no files or webpage text). Originally published at [https://www.dutifly.com/en/blog/no-api-portals-learned-actions-vs-rpa-and-screen-clicking](https://www.dutifly.com/en/blog/no-api-portals-learned-actions-vs-rpa-and-screen-clicking).*
+Files, isolated work browser sessions, saved workflows and replays stay on your computer. During a run, Dutifly sends required webpage, spreadsheet and attached document or PDF content for the active step over encrypted connections to third-party cloud LLM providers. Providers apply their own API data policies. Dutifly servers retain no files or text from these requests. Your data is never used for model training.
+
+*Originally published at [https://www.dutifly.com/en/blog/no-api-portals-learned-actions-vs-rpa-and-screen-clicking](https://www.dutifly.com/en/blog/no-api-portals-learned-actions-vs-rpa-and-screen-clicking).*

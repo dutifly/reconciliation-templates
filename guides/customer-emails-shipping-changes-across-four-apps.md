@@ -17,7 +17,7 @@ Most daily ecommerce support queues are filled with short, time-sensitive reques
 - "I just placed Order #1042 and mistyped my apartment number. Can you fix it before it ships?"
 - "I mailed my return back last week. Has the warehouse checked it in yet?"
 
-Typing the reply takes thirty seconds. Making sure you do not promise the wrong thing takes four tabs: your inbox, the store admin, the shipping station, and the team's shared support or warehouse spreadsheet. Every app below is preloaded in the shared [Dutifly Playground (`play.dutifly.com`)](https://play.dutifly.com/) workspace (use sample data only) so you can inspect the exact screens yourself.
+Typing the reply takes thirty seconds. Making sure you do not promise the wrong thing takes four tabs: your inbox, the store admin, the shipping station, and the team's shared support or warehouse spreadsheet. Every app below is preloaded in the shared [Dutifly Playground (`play.dutifly.com`)](https://play.dutifly.com) workspace (use sample data only) so you can inspect the exact screens yourself.
 
 ## Request 1: "Can you change my shipping address before it ships?"
 
@@ -32,8 +32,9 @@ A safer triage sequence checks three places first:
    - **Label already printed or parcel in transit**: Leave the address untouched, skip the standard confirmation reply, and flag the order so an operator can decide whether to void the label or intercept the shipment.
 
 > **Try it with sample data**
-> - **Live Browser Sandbox:** [Test in Dutifly Playground (play.dutifly.com)](https://play.dutifly.com/) *(simulated sample data, no login)*
-> - [Dutifly Desktop](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64) includes $20 in trial credit, valid for 1 month, with no card required. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
+> - **Live Browser Sandbox:** [Test in Dutifly Playground (play.dutifly.com)](https://play.dutifly.com) *(simulated sample data, no login)*
+> - Use a local `.xlsx` working copy or save as a new file to preserve the original. Saving to the original path can overwrite it. Keep the target worksheet unprotected and specify the row IDs and writable columns.
+> - [Dutifly Desktop](https://www.dutifly.com/en) is available for Windows (x64) via the Microsoft Store or direct `.exe` download and macOS (Apple silicon) via `.dmg`. The $20 trial credit lasts one month and requires no card. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
 
 ## Request 2: "Where does my support ticket or return stand?"
 
@@ -60,7 +61,7 @@ After the run, step through captured webpage snapshots in offline Execution Repl
 
 ## Try it on the sample store workspace
 
-Use the shared [Playground](https://play.dutifly.com/) with synthetic records only. For a reproducible local test, try the address-change and returns tasks in the [Accounting Operations Sandbox](https://github.com/dutifly/accounting-ops-sandbox).
+Use the shared [Playground](https://play.dutifly.com) with synthetic records only. For a reproducible local test, try the address-change and returns tasks in the [Accounting Operations Sandbox](https://github.com/dutifly/accounting-ops-sandbox).
 
 ---
 
@@ -72,7 +73,7 @@ Many teams batch-print carrier labels in ShipStation before fulfillment status s
 
 ### Will Dutifly automatically send replies to our customers?
 
-Ask for a read-only report if you do not want any changes. Saving an unsent draft is a write. Enable **Pause before Submit** for a live review just before final submission. Cancelling, rejecting or timing out ends the run. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
+Ask for a read-only report if you do not want any changes. Saving an unsent draft is a write. Enable **Pause before Submit** for a live review just before final submission. Rejecting or canceling stops that write. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
 
 ### Do we need engineering to integrate Gmail, Shopify, ShipStation, and Google Sheets?
 
@@ -86,8 +87,10 @@ Yes. The shared public demo at play.dutifly.com includes simulated Gmail threads
 
 > **Try It Yourself (Zero Install / Free Browser Tools)**
 > - **Free Shopify Inventory CSV Checker:** [Validate Shopify "All States" & On Hand (New) CSVs](https://www.dutifly.com/tools/shopify-inventory-csv-checker) *(0 bytes uploaded)*
-> - **Live Browser Sandbox:** [Test Inbox-to-Shipping Checks at play.dutifly.com](https://play.dutifly.com/) *(sample store data, no login)*
+> - **Live Browser Sandbox:** [Test Inbox-to-Shipping Checks at play.dutifly.com](https://play.dutifly.com) *(sample store data, no login)*
 
 ---
 
-*Runs on macOS (Apple silicon) and Windows (x64). Local files, isolated browser sessions, saved workflows, and offline Execution Replays stay on disk; active desktop steps process required page and file fields over encrypted cloud LLM APIs (excluded from model training; Dutifly servers retain no files or webpage text). Originally published at [https://www.dutifly.com/en/blog/customer-emails-shipping-changes-across-four-apps](https://www.dutifly.com/en/blog/customer-emails-shipping-changes-across-four-apps).*
+Files, isolated work browser sessions, saved workflows and replays stay on your computer. During a run, Dutifly sends required webpage, spreadsheet and attached document or PDF content for the active step over encrypted connections to third-party cloud LLM providers. Providers apply their own API data policies. Dutifly servers retain no files or text from these requests. Your data is never used for model training.
+
+*Originally published at [https://www.dutifly.com/en/blog/customer-emails-shipping-changes-across-four-apps](https://www.dutifly.com/en/blog/customer-emails-shipping-changes-across-four-apps).*

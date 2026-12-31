@@ -36,6 +36,6 @@ Read the [duplicate entry example](https://www.dutifly.com/en/blog/portal-submit
 
 ## Desktop scope
 
-Dutifly Desktop supports macOS (Apple silicon) and Windows (x64). The free trial includes $20 in credits valid for 1 month, no card required. Edits go into a local `.xlsx` working copy. Export creates a separate file and leaves the original untouched on disk. Undo covers only the immediately preceding save.
+Dutifly Desktop is available for Windows (x64) via the Microsoft Store or direct `.exe` download and macOS (Apple silicon) via `.dmg`. The free trial includes $20 in credits valid for 1 month, no card required. Use a local `.xlsx` working copy or save as a new file to preserve the original. Saving to the original path can overwrite it. Keep the target worksheet unprotected and specify the row IDs and writable columns. Single-step undo covers eligible edits from the immediately preceding save.
 
-Local files, working copies, isolated browser sessions, saved workflows and offline Execution Replay archives stay on local disk. During a run, Dutifly sends only the page, table or document context needed for the active step to configured cloud LLM APIs over encrypted connections. Dutifly retains none of that context and does not train models on it.
+Files, isolated work browser sessions, saved workflows and replays stay on your computer. During a run, Dutifly sends required webpage, spreadsheet and attached document or PDF content for the active step over encrypted connections to third-party cloud LLM providers. Providers apply their own API data policies. Dutifly servers retain no files or text from these requests. Your data is never used for model training.

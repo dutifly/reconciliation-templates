@@ -35,7 +35,7 @@ Start with **one** supplier or freight billing portal where your team checks doz
 1. **Connect the portal.** Sign in and check which operations are available to your account.
 2. **Run a read-only Excel tie-out.** Attach `AP-Open-Bills.xlsx` and use a clear, read-only prompt:
 
-> In the supplier billing portal, pull this week’s posted invoices. Match invoice numbers and totals against `AP-Open-Bills.xlsx` and list missing bills or amount mismatches. Leave the portal and workbook unchanged.
+> In the supplier billing portal, pull this week's posted invoices. Match invoice numbers and totals against `AP-Open-Bills.xlsx` and list missing bills or amount mismatches. Leave the portal and workbook unchanged.
 
 3. **Review the exceptions in Execution Replay.**
 
@@ -51,17 +51,21 @@ Check a `$1,420.00` difference in the recorded run.
 
 Once your first read-only run matches your expectations, coach your close rules directly in the sidebar, for example coding wire-fee shortfalls under `$40` to Bank Fees in column G while holding any invoice variance over `$50` for review.
 
-Dutifly edits a local `.xlsx` working copy. Export creates a new file and leaves the original untouched. After a run, open offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay) to step through captured webpage snapshots, switch to full previews of PDFs read during the task and compare before-and-after cell values in the working copy.
+Use a local `.xlsx` working copy or save as a new file to preserve the original. Saving to the original path can overwrite it. Keep the target worksheet unprotected and specify the row IDs and writable columns.
+
+In offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay), switch steps to review captured webpages and compare cell values before and after a change. Whole-PDF previews require a saved or accessible linked file.
 
 ---
 
 > **Try it with sample data**
 > - **Free 3-Way Match Checker:** [Compare POs, Goods Receipts & Vendor Bills in Your Browser](https://www.dutifly.com/tools/3-way-match-checker) *(partial deliveries & duplicate bills, 0 bytes uploaded)*
 > - **Free QuickBooks Bank CSV Checker:** [Compare Bank/Card CSV vs. QuickBooks Register](https://www.dutifly.com/tools/quickbooks-bank-reconciliation-checker) *(0 bytes uploaded)*
-> - **Live Browser Sandbox:** [Open Live Sandbox (play.dutifly.com)](https://play.dutifly.com/) *(simulated sample data, no login)*
+> - **Live Browser Sandbox:** [Open Live Sandbox (play.dutifly.com)](https://play.dutifly.com) *(simulated sample data, no login)*
 > - **Free Excel Workbook:** [Download AP Tie-Out Sample (.xlsx)](../workbooks/AP-2FA-Portal-Invoice-Tie-Out.xlsx) *(no email gate)*
-> - [Dutifly Desktop](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64) includes $20 in trial credit, valid for 1 month, with no card required. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
+> - [Dutifly Desktop](https://www.dutifly.com/en) is available for Windows (x64) via the Microsoft Store or direct `.exe` download and macOS (Apple silicon) via `.dmg`. The $20 trial credit lasts one month and requires no card. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
 
 ---
 
-*Local files, isolated browser sessions, saved workflows, and offline Execution Replays stay on disk; active desktop steps process required page and file fields over encrypted cloud LLM APIs (excluded from model training; Dutifly servers retain no files or webpage text). Originally published at [https://www.dutifly.com/en/blog/reconcile-2fa-supplier-freight-portals-excel](https://www.dutifly.com/en/blog/reconcile-2fa-supplier-freight-portals-excel).*
+Files, isolated work browser sessions, saved workflows and replays stay on your computer. During a run, Dutifly sends required webpage, spreadsheet and attached document or PDF content for the active step over encrypted connections to third-party cloud LLM providers. Providers apply their own API data policies. Dutifly servers retain no files or text from these requests. Your data is never used for model training.
+
+*Originally published at [https://www.dutifly.com/en/blog/reconcile-2fa-supplier-freight-portals-excel](https://www.dutifly.com/en/blog/reconcile-2fa-supplier-freight-portals-excel).*

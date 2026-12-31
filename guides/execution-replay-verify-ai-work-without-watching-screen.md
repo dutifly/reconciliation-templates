@@ -34,7 +34,7 @@ At 9 a.m., the portal showed a `$120` discrepancy. By 3 p.m., the amount on the 
 
 ### 2. Before-and-after Excel cell comparisons
 
-Dutifly edits a local `.xlsx` working copy. Export creates a new file and leaves the original untouched. In replay, check the previous and updated values for the cells the run changed.
+Use a local `.xlsx` working copy or save as a new file to preserve the original. Saving to the original path can overwrite it. Keep the target worksheet unprotected and specify the row IDs and writable columns. In replay, check the previous and updated values for the cells the run changed.
 
 ### 3. Full PDF previews
 
@@ -42,13 +42,13 @@ Switch to the step that read `BOL.pdf`. Open the full preview and check the purc
 
 ### Reviewing a live submission
 
-Enable **Pause before Submit** for a live review just before final submission. Cancelling, rejecting or timing out ends the run. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
+Enable **Pause before Submit** for a live review just before final submission. Rejecting or canceling stops that write. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
 
 Dutifly marks unfinished runs as `incomplete`. Dutifly never automatically retries pending writes or writes with an unknown outcome. Check the destination before deciding whether to resubmit.
 
 > **Try it with sample data**
-> - **Live Browser Sandbox:** [Try Dutifly Playground (play.dutifly.com)](https://play.dutifly.com/) *(simulated sample data, no login)*
-> - [Dutifly Desktop](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64) includes $20 in trial credit, valid for 1 month, with no card required. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
+> - **Live Browser Sandbox:** [Try Dutifly Playground (play.dutifly.com)](https://play.dutifly.com) *(simulated sample data, no login)*
+> - [Dutifly Desktop](https://www.dutifly.com/en) is available for Windows (x64) via the Microsoft Store or direct `.exe` download and macOS (Apple silicon) via `.dmg`. The $20 trial credit lasts one month and requires no card. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
 
 ## 3. Comparing three ways to check finished AI work
 
@@ -62,13 +62,13 @@ Dutifly marks unfinished runs as `incomplete`. Dutifly never automatically retri
 
 ## 4. Separating live execution from offline review
 
-During a run, the configured cloud model API receives the webpage, spreadsheet and document fields needed for the active step over an encrypted connection. Dutifly does not retain that content or use it for training. Providers apply their own API policies.
+During a run, Dutifly sends required webpage, spreadsheet and attached document or PDF content for the active step over encrypted connections to third-party cloud LLM providers. Providers apply their own API data policies. Dutifly servers retain no files or text from these requests. Your data is never used for model training.
 
 When you open a saved Execution Replay afterward, **Dutifly reads only the snapshots stored on your computer.** Opening a replay never refreshes the business portal, never calls a model API, never repeats the task, and never submits a paused form.
 
 ## Start with one read-only check
 
-To test how Dutifly checks records across multiple web apps before installing anything, open the shared [Dutifly Playground (`play.dutifly.com`)](https://play.dutifly.com/) in your browser (use built-in sample data only) and compare its summary against the simulated apps on the left.
+To test how Dutifly checks records across multiple web apps before installing anything, open the shared [Dutifly Playground (`play.dutifly.com`)](https://play.dutifly.com) in your browser (use built-in sample data only) and compare its summary against the simulated apps on the left.
 
 For a first [desktop run](https://www.dutifly.com/en), compare one invoice with a read-only portal lookup. Inspect the captured amount afterward.
 
@@ -78,11 +78,11 @@ For a first [desktop run](https://www.dutifly.com/en), compare one invoice with 
 
 ### Is Execution Replay a screen recording video?
 
-No. After a run, open offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay) to step through captured webpage snapshots, switch to full previews of PDFs read during the task and compare before-and-after cell values in the working copy. Reviewing these records offline uses no credits.
+No. In offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay), switch steps to review captured webpages and compare cell values before and after a change. Whole-PDF previews require a saved or accessible linked file. Reviewing these records offline uses no credits.
 
 ### Can opening Execution Replay reload a website or submit a form by accident?
 
-No. During a live run, model services process the page and table context required for the active step. Once the run finishes, Execution Replay snapshots stay on your local computer. Opening a saved replay reads those local snapshots offline without reloading the website, calling a model API, repeating the task, or submitting a form.
+No. During execution, third-party cloud models process required webpage, spreadsheet and attached document or PDF content for the current step. Once the run finishes, Execution Replay snapshots stay on your local computer. Opening a saved replay reads those local snapshots offline without reloading the website, calling a model API, repeating the task, or submitting a form.
 
 ### What if a vendor or teammate edits a number on the portal later that day?
 

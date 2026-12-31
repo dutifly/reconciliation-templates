@@ -29,8 +29,9 @@ After you walk Dutifly through a task once and add any exception rules in the si
 In our [three-round consistency study across 22 selected unstable Toolathlon tasks](https://www.dutifly.com/en/blog/reusable-workflows-agent-consistency), one software-and-document task required extracting the exact prompt templates used in a codebase and inserting them into a paper appendix. Without a saved workflow, the baseline agent passed twice and then picked `qwen25-math-cot` from an evaluation script example on round three instead of `qwen-boxed` specified in the project README. Saving explicit steps to check the README source first and verify the written appendix against the source template brought three-round passes from 8/22 with baseline Toolathlon Agent to 22/22 with Dutifly workflow reuse under `gpt-6.1-sol` at low reasoning effort.
 
 > **Try it with sample data**
-> - **Live Browser Sandbox:** [Open Dutifly Playground (play.dutifly.com)](https://play.dutifly.com/) *(simulated sample data, no login)*
-> - [Dutifly Desktop](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64) includes $20 in trial credit, valid for 1 month, with no card required. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
+> - **Live Browser Sandbox:** [Open Dutifly Playground (play.dutifly.com)](https://play.dutifly.com) *(simulated sample data, no login)*
+> - Use a local `.xlsx` working copy or save as a new file to preserve the original. Saving to the original path can overwrite it. Keep the target worksheet unprotected and specify the row IDs and writable columns.
+> - [Dutifly Desktop](https://www.dutifly.com/en) is available for Windows (x64) via the Microsoft Store or direct `.exe` download and macOS (Apple silicon) via `.dmg`. The $20 trial credit lasts one month and requires no card. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
 
 ## Does a saved workflow recalculate when new inputs change?
 
@@ -48,7 +49,7 @@ Neither follow-up prompt mentioned priority rules or balance caps. When `P-W01` 
 
 ## Pairing connected site actions with your saved rules
 
-Connected site actions define the available operations. The saved workflow records which checks to perform and which cases need human judgment. Enable **Pause before Submit** for a live review just before final submission. Cancelling, rejecting or timing out ends the run. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
+Connected site actions define the available operations. The saved workflow records which checks to perform and which cases need human judgment. Enable **Pause before Submit** for a live review just before final submission. Rejecting or canceling stops that write. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
 
 New schedules automatically approve structured workflow writes by default. Choose manual approval in advanced settings for individual review. Keep the app running and the computer awake and online.
 
@@ -78,7 +79,7 @@ Dutifly runs web steps inside its built-in work browser. If a site asks you to s
 
 ### Where are my saved workflows and personal rules stored?
 
-Saved workflows, learned site capabilities and personal rules stay on your device. During a run, the configured cloud model API receives the webpage, spreadsheet and document fields needed for the active step over an encrypted connection. Dutifly does not retain that content or use it for training. Providers apply their own API policies.
+Saved workflows, learned site capabilities and personal rules stay on your device. During a run, Dutifly sends required webpage, spreadsheet and attached document or PDF content for the active step over encrypted connections to third-party cloud LLM providers. Providers apply their own API data policies. Dutifly servers retain no files or text from these requests. Your data is never used for model training.
 
 ---
 

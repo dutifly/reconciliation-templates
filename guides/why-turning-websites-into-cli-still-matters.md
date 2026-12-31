@@ -6,7 +6,7 @@ tags: ai, automation, productivity, webdev
 canonical_url: https://www.dutifly.com/en/blog/why-turning-websites-into-cli-still-matters
 cover_image: https://www.dutifly.com/images/blog/why-turning-websites-into-cli-still-matters/cover-en.png
 ---
-For a claim form, a team needs to agree on which identifier belongs in `Ref #` and how to handle conflicting units. Dutifly uses internal actions with structured fields and saves the team’s decisions in a local workflow. These actions operate inside the product.
+For a claim form, a team needs to agree on which identifier belongs in `Ref #` and how to handle conflicting units. Dutifly uses internal actions with structured fields and saves the team's decisions in a local workflow. These actions operate inside the product.
 
 ---
 
@@ -25,7 +25,7 @@ Dutifly splits that context into two reusable local layers:
 1. **Website-to-CLI actions**: Connecting a portal converts its read operations (such as reading cart items or order details) and form inputs into structured parameters, so the model works against defined fields rather than raw page widgets.
 2. **Saved workflow rules**: You tell Dutifly once in plain English which record supplies each field and when to pause, and save those instructions locally in a reusable workflow.
 
-For the next claim, ask for a draft from `BOL.pdf` using the saved rules. Enable **Pause before Submit** for a live review just before final submission. Cancelling, rejecting or timing out ends the run. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
+For the next claim, ask for a draft from `BOL.pdf` using the saved rules. Enable **Pause before Submit** for a live review just before final submission. Rejecting or canceling stops that write. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
 
 ## 2. The document says 12 cartons. The form asks for units.
 
@@ -36,8 +36,9 @@ Suppose your signed bill of lading (`BOL.pdf`) shows `12 cartons` delivered, whi
 If the signed proof lists cartons and the form asks for individual units, use a rule that leaves the quantity blank and flags the claim for your review. Check the purchase order and delivery date on the live form.
 
 > **Try it with sample data**
-> - **Live Browser Sandbox:** [Open Dutifly Playground (play.dutifly.com)](https://play.dutifly.com/) *(simulated sample data, no login)*
-> - [Dutifly Desktop](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64) includes $20 in trial credit, valid for 1 month, with no card required. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
+> - **Live Browser Sandbox:** [Open Dutifly Playground (play.dutifly.com)](https://play.dutifly.com) *(simulated sample data, no login)*
+> - Use a local `.xlsx` working copy or save as a new file to preserve the original. Saving to the original path can overwrite it. Keep the target worksheet unprotected and specify the row IDs and writable columns.
+> - [Dutifly Desktop](https://www.dutifly.com/en) is available for Windows (x64) via the Microsoft Store or direct `.exe` download and macOS (Apple silicon) via `.dmg`. The $20 trial credit lasts one month and requires no card. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
 
 ## 3. Helping teammates fill twenty-field portals without a manual or a terminal
 
@@ -53,11 +54,11 @@ A new operations, purchasing, or support teammate can spend half an hour checkin
 
 (Developer-oriented tools like Codex and Browser Use also let engineering teams script custom tools or project instruction files; Dutifly gives non-technical business teams that structured field discipline inside a desktop app with zero code or CLI commands.)
 
-When a portal adds a required field, test the form with sample data and review the field mapping again. After a run, open offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay) to step through captured webpage snapshots, switch to full previews of PDFs read during the task and compare before-and-after cell values in the working copy.
+When a portal adds a required field, test the form with sample data and review the field mapping again. In offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay), switch steps to review captured webpages and compare cell values before and after a change. Whole-PDF previews require a saved or accessible linked file.
 
 ## 4. Try the browser workspace, then test a real form on your computer
 
-Open the shared [Dutifly Playground (`play.dutifly.com`)](https://play.dutifly.com/) in your browser to test how Dutifly works across connected sample apps before installing anything. Use built-in sample data only: other visitors share this public workspace, and it resets after five minutes of inactivity.
+Open the shared [Dutifly Playground (`play.dutifly.com`)](https://play.dutifly.com) in your browser to test how Dutifly works across connected sample apps before installing anything. Use built-in sample data only: other visitors share this public workspace, and it resets after five minutes of inactivity.
 
 On your own portal, begin with a read-only check. Dutifly marks unfinished runs as `incomplete`. Dutifly never automatically retries pending writes or writes with an unknown outcome. Check the destination before deciding whether to resubmit.
 
@@ -83,4 +84,6 @@ After a portal change, check the available actions and verify the new field mapp
 
 ---
 
-*Runs on macOS (Apple silicon) and Windows (x64). Local files, isolated browser sessions, saved workflows, and offline Execution Replays stay on disk; active desktop steps process required page and file fields over encrypted cloud LLM APIs (excluded from model training; Dutifly servers retain no files or webpage text). Originally published at [https://www.dutifly.com/en/blog/why-turning-websites-into-cli-still-matters](https://www.dutifly.com/en/blog/why-turning-websites-into-cli-still-matters).*
+Files, isolated work browser sessions, saved workflows and replays stay on your computer. During a run, Dutifly sends required webpage, spreadsheet and attached document or PDF content for the active step over encrypted connections to third-party cloud LLM providers. Providers apply their own API data policies. Dutifly servers retain no files or text from these requests. Your data is never used for model training.
+
+*Originally published at [https://www.dutifly.com/en/blog/why-turning-websites-into-cli-still-matters](https://www.dutifly.com/en/blog/why-turning-websites-into-cli-still-matters).*

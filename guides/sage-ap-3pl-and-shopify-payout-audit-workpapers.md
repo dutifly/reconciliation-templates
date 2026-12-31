@@ -47,8 +47,8 @@ For $150, invoices A $100 plus B $50 tie with C $90 plus D $60. A second $100 re
 
 ## Dutifly Desktop operating limits
 
-Supported hosts include macOS (Apple silicon) and Windows (x64). No card is required for the $20 trial credit, which expires after one month. Keep the host awake. A person handles login challenges.
+Dutifly Desktop is available for Windows (x64) via the Microsoft Store or direct `.exe` download and macOS (Apple silicon) via `.dmg`. No card is required for the $20 trial credit, which expires after one month. Keep the host awake. A person handles login challenges.
 
-Edits go into a local working copy of the .xlsx workbook. Export creates a separate file, leaving the original untouched on disk. Only the most recent save can be undone. Final submission waits for approval when Pause before Submit is enabled. The portal may already hold earlier Save & Continue drafts and file uploads.
+Use a local `.xlsx` working copy or save as a new file to preserve the original. Saving to the original path can overwrite it. Keep the target worksheet unprotected and specify the row IDs and writable columns. Single-step undo covers eligible edits from the immediately preceding save. Final submission waits for approval when Pause before Submit is enabled. The portal may already hold earlier Save & Continue drafts and file uploads.
 
-Local disk holds the files, working copies, isolated browser sessions, saved workflows and offline Execution Replay archives. During active runs, encrypted connections carry only the page, table or document context needed by the current step to configured cloud LLM APIs. Dutifly retains no files or text and never uses that material for model training.
+Files, isolated work browser sessions, saved workflows and replays stay on your computer. During a run, Dutifly sends required webpage, spreadsheet and attached document or PDF content for the active step over encrypted connections to third-party cloud LLM providers. Providers apply their own API data policies. Dutifly servers retain no files or text from these requests. Your data is never used for model training.

@@ -70,7 +70,7 @@ Everyday work has methods worth keeping: check delivery before following up with
 
 Describe those requirements in plain language, review the resulting workflow and confirm the key steps and delivery checks. When the next file arrives, use the relevant method again. When your requirements change, describe the changes to the steps or rules.
 
-Learned actions, workflows and personal rules stay on your device. During a run, the configured cloud model API receives the webpage, spreadsheet and document fields needed for the active step over an encrypted connection. Dutifly does not retain that content or use it for training. Providers apply their own API policies. See the [privacy policy](https://www.dutifly.com/en/privacy).
+Learned actions, workflows and personal rules stay on your device. During a run, Dutifly sends required webpage, spreadsheet and attached document or PDF content for the active step over encrypted connections to third-party cloud LLM providers. Providers apply their own API data policies. Dutifly servers retain no files or text from these requests. Your data is never used for model training. See the [privacy policy](https://www.dutifly.com/en/privacy).
 
 **Off your plate. Off your mind.** A completed task should also mean less repeated explaining and less uncertainty about the next run.
 
@@ -79,8 +79,9 @@ Learned actions, workflows and personal rules stay on your device. During a run,
 ---
 
 > **Try it with sample data**
-> - **Live Browser Sandbox:** [Try Dutifly Playground (play.dutifly.com)](https://play.dutifly.com/) *(simulated sample data, no login)*
-> - [Dutifly Desktop](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64) includes $20 in trial credit, valid for 1 month, with no card required. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
+> - **Live Browser Sandbox:** [Try Dutifly Playground (play.dutifly.com)](https://play.dutifly.com) *(simulated sample data, no login)*
+> - Use a local `.xlsx` working copy or save as a new file to preserve the original. Saving to the original path can overwrite it. Keep the target worksheet unprotected and specify the row IDs and writable columns.
+> - [Dutifly Desktop](https://www.dutifly.com/en) is available for Windows (x64) via the Microsoft Store or direct `.exe` download and macOS (Apple silicon) via `.dmg`. The $20 trial credit lasts one month and requires no card. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
 
 ---
 

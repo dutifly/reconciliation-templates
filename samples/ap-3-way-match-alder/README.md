@@ -23,13 +23,10 @@ Join records by `PO No.` + `PO Line` + `Item No.`, net `Posted` receipt `Quantit
 | **Freight above PO cap** | `PO-2611-144` line 20 / `AP-26-1680` | Merchandise matched; freight billed at `$230.00` vs. `$180.00` on PO | **`$50.00`** |
 | **Total Flagged for AP Review** | **5 billing exceptions** | **3 separate internal QC / PO-line reference holds (`AP-26-1690`, `AP-26-1686`, `AP-26-1693`) excluded pending internal check** | **`$4,247.60`** |
 
-## Run This Check Read-Only with Dutifly
+## Try a read-only check
 
-**Dutifly** runs this 3-way check across local spreadsheets and signed-in vendor portals without altering live records, shows side-by-side invoice and receipt records in **Execution Replay**, and saves the rules as a reusable **Workflow** for your next ACH batch:
+Compare the sample against the [three-way match walkthrough](https://www.dutifly.com/en/blog/3-way-match-partial-delivery-overbilling-audit) or try the [browser-local checker](https://www.dutifly.com/tools/3-way-match-checker). For a simulated procurement desk, open the [Playground](https://play.dutifly.com). All companies, voucher IDs and amounts in this exercise are fictional.
 
-- **Step-by-Step Walkthrough & Replay Screenshots:** [Billed for 100 Bearings, Received 72: Flagging $481.60 Before AP Pays](https://www.dutifly.com/en/blog/3-way-match-partial-delivery-overbilling-audit?utm_source=github&utm_medium=repo&utm_campaign=biz_b4_v1)
-- **Free Local Browser Checker (0 Bytes Uploaded, No Login):** [3-Way Match Exception Checker](https://www.dutifly.com/tools/3-way-match-checker?utm_source=github&utm_medium=repo&utm_campaign=biz_b4_v1)
-- **Live Read-Only Sandbox:** [Try Procurement 3-Way Match in Dutifly Playground](https://play.dutifly.com/?utm_source=github&utm_medium=repo&utm_campaign=biz_b4_v1)
-- **Desktop App ($20 Free Trial Credit, No Card Required):** [Download for Mac & Windows](https://www.dutifly.com/en?utm_source=github&utm_medium=repo&utm_campaign=biz_b4_v1#first-task)
+[Dutifly Desktop](https://www.dutifly.com/en) is available for Windows (x64) via the Microsoft Store or direct `.exe` download and macOS (Apple silicon) via `.dmg`. Registration includes $20 in trial credit for one month with no card required. Sign in yourself and request a read-only comparison. Check the recorded steps before saving a workflow. If you later request edits, use a local working copy or save as a new file. Saving to the original path can overwrite it. Keep the target worksheet unprotected and specify writable columns.
 
-*Note: All company names, voucher IDs, and dollar amounts in this workbook are simulated sample data.*
+During a run, Dutifly sends required webpage, spreadsheet and attached document or PDF content for the active step over encrypted connections to third-party cloud LLM providers. Providers apply their own API data policies. Dutifly servers retain no files or text from these requests. Your data is never used for model training.

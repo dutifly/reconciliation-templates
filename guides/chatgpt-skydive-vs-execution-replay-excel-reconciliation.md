@@ -36,9 +36,11 @@ Sign in to the portal through Dutifly's built-in work browser. Complete any two-
 
 ### 2. Review the draft before submission
 
-Enable **Pause before Submit** for a live review just before final submission. Cancelling, rejecting or timing out ends the run. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
+Enable **Pause before Submit** for a live review just before final submission. Rejecting or canceling stops that write. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
 
-Dutifly edits a local `.xlsx` working copy. Export creates a new file and leaves the original untouched. After a run, open offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay) to step through captured webpage snapshots, switch to full previews of PDFs read during the task and compare before-and-after cell values in the working copy.
+Use a local `.xlsx` working copy or save as a new file to preserve the original. Saving to the original path can overwrite it. Keep the target worksheet unprotected and specify the row IDs and writable columns.
+
+In offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay), switch steps to review captured webpages and compare cell values before and after a change. Whole-PDF previews require a saved or accessible linked file.
 
 ### 3. What the workflow remembers next month
 
@@ -56,8 +58,8 @@ Both results passed verification. Looking only at the total would have hidden wh
 In a separate [three-round consistency study](https://www.dutifly.com/en/blog/reusable-workflows-agent-consistency), we selected 22 Toolathlon tasks with inconsistent results. Both agents used the same execution model (`gpt-6.1-sol` at low reasoning effort). Baseline Toolathlon Agent passed all three rounds on `8/22` tasks (`36.4%`). Dutifly Agent, reusing successful workflows in later rounds, passed all three rounds on `22/22` tasks (`100%`). Those results apply specifically to the 22 selected tasks and documented test procedure.
 
 > **Try it with sample data**
-> - [Try the hosted Playground](https://play.dutifly.com/) with synthetic records.
-> - [Dutifly Desktop](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64) includes $20 in trial credit, valid for 1 month, with no card required. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
+> - [Try the hosted Playground](https://play.dutifly.com) with synthetic records.
+> - [Dutifly Desktop](https://www.dutifly.com/en) is available for Windows (x64) via the Microsoft Store or direct `.exe` download and macOS (Apple silicon) via `.dmg`. The $20 trial credit lasts one month and requires no card. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
 
 ## Feature comparison (December 14, 2026)
 
@@ -69,7 +71,7 @@ In a separate [three-round consistency study](https://www.dutifly.com/en/blog/re
 | **Cursor & multitasking** | Shares your desktop cursor; mouse or keyboard input may pause actions, and Stop or double `Escape` within 1s (outside active text fields) ends the task | Runs in its own work browser window so your cursor and other apps stay free |
 | **Checking accuracy** | Watch live screen overlays, slow down actions, or step in mid-run | Review captured webpages, full PDF previews and working-copy cell changes by step after the run |
 | **Before submission** | Briefly pauses for review before certain actions, such as sending a message or permanently deleting a file | Enable `Pause before Submit` for live review of the final submission |
-| **Data handling** | Streams desktop video and microphone audio when listening is on | Original files, sessions, workflows and replays stay local. The cloud model provider processes active step fields under its own API policies. |
+| **Data handling** | Streams desktop video and microphone audio when listening is on | Original files, sessions, workflows and replays stay local. Cloud providers process required page and file content over encrypted connections under their API policies. |
 | **Reuse across runs** | Custom instructions for general preferences plus spoken or typed instructions | Locally saves learned portal actions, matching order, exception thresholds, and final checks |
 | **Pricing & quota** | Usage counts toward the applicable plan quota | $20 in trial credit, valid for 1 month, with no card required |
 
@@ -99,7 +101,7 @@ Skydive shares your desktop cursor. Moving your mouse or typing can pause some a
 
 ### What desktop or workbook data is sent to the AI provider?
 
-Skydive streams your desktop while it works and processes microphone audio when voice listening is enabled. Dutifly keeps your files, signed-in sessions, workflows and replays on your device. During a run, the configured cloud model API receives the webpage, spreadsheet and document fields needed for the active step over an encrypted connection. Dutifly does not retain that content or use it for training. Providers apply their own API policies.
+Skydive streams your desktop while it works and processes microphone audio when voice listening is enabled. Dutifly keeps your files, signed-in sessions, workflows and replays on your device. During a run, Dutifly sends required webpage, spreadsheet and attached document or PDF content for the active step over encrypted connections to third-party cloud LLM providers. Providers apply their own API data policies. Dutifly servers retain no files or text from these requests. Your data is never used for model training.
 
 ### How do pricing and weekly usage allowances compare?
 

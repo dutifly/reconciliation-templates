@@ -14,13 +14,14 @@ Open Dutifly Playground at play.dutifly.com in your browser to test the app insi
 
 Suppose a customer emails support five minutes after ordering: they typed the wrong apartment number and want to update the shipping address. Before anyone replies, someone has to check Shopify to see if the order is fulfilled and check ShipStation to make sure a shipping label has not already been printed.
 
-A recorded product video cannot show how an app handles the specific question you type. Inside [Dutifly Playground (`play.dutifly.com`)](https://play.dutifly.com/), a simulated workspace for a fictional outdoor brand called Pine & Trail is already signed in across those apps. You can run a prompt in the browser, then open the inbox, store admin, and shipping portal yourself to check whether Dutifly reported every order accurately.
+A recorded product video cannot show how an app handles the specific question you type. Inside [Dutifly Playground (`play.dutifly.com`)](https://play.dutifly.com), a simulated workspace for a fictional outdoor brand called Pine & Trail is already signed in across those apps. You can run a prompt in the browser, then open the inbox, store admin, and shipping portal yourself to check whether Dutifly reported every order accurately.
 
 Note before you start: `play.dutifly.com` is a **shared public demo**. Other visitors can see and change tasks, files, and workflows, and the workspace resets after five minutes of idle time (or whenever you click `Reset Sandbox` in the top bar). Use only the built-in sample data and never enter real passwords or company records.
 
 > **Try it with sample data**
-> - **Live Browser Sandbox:** [Launch Dutifly Playground (play.dutifly.com)](https://play.dutifly.com/) *(simulated sample data, no login)*
-> - [Dutifly Desktop](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64) includes $20 in trial credit, valid for 1 month, with no card required. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
+> - **Live Browser Sandbox:** [Launch Dutifly Playground (play.dutifly.com)](https://play.dutifly.com) *(simulated sample data, no login)*
+> - Use a local `.xlsx` working copy or save as a new file to preserve the original. Saving to the original path can overwrite it. Keep the target worksheet unprotected and specify the row IDs and writable columns.
+> - [Dutifly Desktop](https://www.dutifly.com/en) is available for Windows (x64) via the Microsoft Store or direct `.exe` download and macOS (Apple silicon) via `.dmg`. The $20 trial credit lasts one month and requires no card. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
 
 ## What is inside the `play.dutifly.com` workspace?
 
@@ -60,7 +61,7 @@ The sidebar lists actions available for each connected app, such as reading an o
 
 For your own work, [download Dutifly](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64). Sign in to your sites in the separate work browser and complete any 2FA or CAPTCHA prompts yourself.
 
-Original files, signed-in sessions, workflows and saved replays stay on your device. During a run, the configured cloud model API receives the webpage, spreadsheet and document fields needed for the active step over an encrypted connection. Dutifly does not retain that content or use it for training. Providers apply their own API policies.
+Original files, signed-in sessions, workflows and saved replays stay on your device. During a run, Dutifly sends required webpage, spreadsheet and attached document or PDF content for the active step over encrypted connections to third-party cloud LLM providers. Providers apply their own API data policies. Dutifly servers retain no files or text from these requests. Your data is never used for model training.
 
 ---
 
@@ -80,7 +81,7 @@ Every app on the left side of the workspace is interactive. After asking Dutifly
 
 ### What changes when I move from Playground to the desktop app?
 
-The desktop app connects to your own authorized sites and local files. The public demo uses synthetic data. After a run, open offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay) to step through captured webpage snapshots, switch to full previews of PDFs read during the task and compare before-and-after cell values in the working copy.
+The desktop app connects to your own authorized sites and local files. The public demo uses synthetic data. In offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay), switch steps to review captured webpages and compare cell values before and after a change. Whole-PDF previews require a saved or accessible linked file.
 
 ---
 

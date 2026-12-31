@@ -2,9 +2,11 @@
 
 Download macro-free Excel workbooks and synthetic CSV and XLSX files. Check purchase orders against receipts and bills, investigate a missing deposit or review a carrier surcharge. All sample vendors, references, card numbers and amounts are fictional.
 
-**[Try the hosted Playground](https://play.dutifly.com/)** · **[Run the open-source benchmark](https://github.com/dutifly/accounting-ops-sandbox)** · **[Open the free checkers](https://www.dutifly.com/tools)**
+**[Try the hosted Playground](https://play.dutifly.com)** · **[Run the open-source benchmark](https://github.com/dutifly/accounting-ops-sandbox)** · **[Open the free checkers](https://www.dutifly.com/tools)**
 
 ## Engineering guides and practice files
+
+Start with the [office AI pilot evaluation checklist](guides/office-ai-pilot-evaluation-checklist.md) to compare tools on a month of card activity, an interrupted shipment update or a missing page. Each exercise includes a result the reviewer can check against the sample files.
 
 - [Portal downloads by ID and submission timeout holds](guides/portal-batch-downloads-and-timeout-duplicate-prevention.md) · [120-ID ledger](samples/portal-batch-id-download-log/)
 - [Supplier PDF invoices in an existing Excel tracker](guides/varied-pdf-invoice-layouts-into-existing-excel-trackers.md) · [AP service period template](samples/supplier-pdf-invoice-tracker/)
@@ -17,7 +19,7 @@ Download macro-free Excel workbooks and synthetic CSV and XLSX files. Check purc
 
 ## From a workbook to a multi-site reconciliation
 
-Start with a sample below. To test a browser or desktop agent, run the [Accounting Operations Sandbox](https://github.com/dutifly/accounting-ops-sandbox) locally. It includes simulated business systems, synthetic records and machine-readable reference answers. Match a payout to posted deposits by reference, check a return against the support log or reconcile a quarter for each of five accounting clients. To see Dutifly in action without installing software, use only sample data in the shared [Playground](https://play.dutifly.com/).
+Start with a sample below. To test a browser or desktop agent, run the [Accounting Operations Sandbox](https://github.com/dutifly/accounting-ops-sandbox) locally. It includes simulated business systems, synthetic records and machine-readable reference answers. Match a payout to posted deposits by reference, check a return against the support log or reconcile a quarter for each of five accounting clients. To see Dutifly in action without installing software, use only sample data in the shared [Playground](https://play.dutifly.com).
 
 ## Free browser-local spreadsheet checkers
 
@@ -57,7 +59,7 @@ Reproducible before-and-after `.xlsx` pairs (`original.xlsx`, `ai-corrupted.xlsx
 | [`samples/ai-spreadsheet-edit-samples/samples/01-formula-overwritten-and-notes-wiped/`](./samples/ai-spreadsheet-edit-samples/samples/01-formula-overwritten-and-notes-wiped/) | `=E2-F2` & `=SUMIFS` formulas flattened to constants (including day-1 cached value `0 == 0` match) + wiped `Manager_Notes` | [Excel AI Tools for Existing Workbooks](https://www.dutifly.com/en/blog/excel-ai-tools-for-existing-workbooks) |
 | [`samples/ai-spreadsheet-edit-samples/samples/02-hallucinated-missing-portal-numbers/`](./samples/ai-spreadsheet-edit-samples/samples/02-hallucinated-missing-portal-numbers/) | Missing portal prices replaced with guessed `$44.50`, hardcoded `0`, and XML text `""` strings breaking downstream formulas | [Stop AI From Guessing Missing Portal Numbers](https://www.dutifly.com/en/blog/stop-ai-guessing-missing-portal-numbers-in-excel) |
 | [`samples/ai-spreadsheet-edit-samples/samples/03-cross-vendor-swap-and-column-inversion/`](./samples/ai-spreadsheet-edit-samples/samples/03-cross-vendor-swap-and-column-inversion/) | Lookalike vendor amount swaps, `-$895 -> +$895` credit memo sign flip, and `Quantity`/`Unit_Price` column inversion | [Manager Sign-Off Checklist for AI Excel Workbooks](https://www.dutifly.com/en/blog/manager-sign-off-checklist-for-ai-excel-workbooks) |
-| [`samples/ai-spreadsheet-edit-samples/samples/04-interrupted-batch-working-copy-isolation/`](./samples/ai-spreadsheet-edit-samples/samples/04-interrupted-batch-working-copy-isolation/) | 60-row portal sync stopped at Row 35: half-updated in-place workbook vs. untouched original + `INCOMPLETE_NEEDS_PORTAL_CHECK` working copy | [When Portal Batches Stop Halfway](https://www.dutifly.com/en/blog/prevent-half-updated-excel-files-when-portal-batches-stop) |
+| [`samples/ai-spreadsheet-edit-samples/samples/04-interrupted-batch-working-copy-isolation/`](./samples/ai-spreadsheet-edit-samples/samples/04-interrupted-batch-working-copy-isolation/) | After a 60-order sync stops at row 35, compare an in-place edit with a separate copy marked `INCOMPLETE_NEEDS_PORTAL_CHECK` | [When Portal Batches Stop Halfway](https://www.dutifly.com/en/blog/prevent-half-updated-excel-files-when-portal-batches-stop) |
 
 Also see our AR cash-application and multi-day payout reconciliation guides: [Match Lump-Sum Customer Payments to Multiple Invoices in Excel](https://www.dutifly.com/en/blog/match-lump-sum-payments-to-multiple-invoices-in-excel) and [Reconcile Multi-Day Shopify Payouts, Refunds & Fees in Excel](https://www.dutifly.com/en/blog/payment-reconciliation-in-excel).
 
@@ -73,20 +75,20 @@ See [accounts payable reconciliation](https://www.dutifly.com/en/scenarios/accou
 
 ## Using the templates with Dutifly Desktop
 
-The workbooks and free checkers work independently. For recurring portal checks, [Dutifly Desktop](https://www.dutifly.com/en) supports **macOS (Apple silicon)** and **Windows (x64)**. Registration includes **$20 in trial credit, valid for 1 month**, with no card required.
+The workbooks and free checkers work independently. For recurring portal checks, [Dutifly Desktop](https://www.dutifly.com/en) is available for Windows (x64) via the Microsoft Store or direct `.exe` download and macOS (Apple silicon) via `.dmg`. Registration includes **$20 in trial credit, valid for 1 month**, with no card required.
 
 - **Start read-only.** Sign in to the portal yourself in the separate work browser. Complete any 2FA and CAPTCHA prompts there. [How it works](https://www.dutifly.com/en/how-it-works)
-- **Keep the source file.** Dutifly edits a local `.xlsx` working copy and exports a new file. The original stays unchanged. Undo applies only to eligible cells from the most recent save. Check advanced formatting and macros separately.
-- **Review live.** Enable **Pause before Submit** to inspect the form just before final submission. Rejecting, cancelling or timing out ends the run. Earlier steps such as `Save & Continue` may already have stored drafts on the server. Those drafts remain saved.
-- **Check schedule settings.** New schedules automatically approve structured workflow writes by default. Choose manual approval in advanced settings for individual review. Keep the app running and the computer awake and online.
+- **Keep the source file.** Use a local `.xlsx` working copy or save as a new file to preserve the original. Saving to the original path can overwrite it. Keep the target worksheet unprotected and specify the row IDs and writable columns. Undo applies only to eligible cells from the most recent save. Check advanced formatting and macros separately.
+- **Review live.** Enable **Pause before Submit** to inspect the form just before final submission. Rejecting or canceling stops that write. Earlier steps such as `Save & Continue` may already have stored drafts on the server. Those drafts remain saved.
+- **Check schedule settings.** New schedules automatically approve structured workflow writes by default. Choose manual approval in advanced settings for individual review. Keep Dutifly open and signed in with the computer awake and online.
 - **Verify interrupted writes.** Unfinished runs are marked `incomplete` and retain step outcomes. Dutifly never automatically retries pending writes or writes with an unknown outcome. Check the destination before deciding whether to resubmit.
-- **Review afterward.** Open [Execution Replay](https://www.dutifly.com/en/docs/execution-replay) offline at no credit cost. Step through captured webpages, switch to a full preview of a PDF read during the task and compare before-and-after cell values in the working copy. Only runs performed in Dutifly have replay records.
+- **Review afterward.** Open [Execution Replay](https://www.dutifly.com/en/docs/execution-replay) offline at no credit cost. Step through captured webpages, open whole-PDF previews from saved or still accessible local files and compare before-and-after cell values in the working copy. Only runs performed in Dutifly have replay records.
 
-Original files, browser sessions, saved workflows and replays stay on your computer. During a desktop run, the configured cloud model API receives the webpage, spreadsheet and document fields needed for the active step over an encrypted connection. Dutifly does not retain this content or use it for training. Each provider applies its own API policies. [Data handling](https://www.dutifly.com/en/security)
+Files, isolated work browser sessions, saved workflows and replays stay on your computer. During a run, Dutifly sends required webpage, spreadsheet and attached document or PDF content for the active step over encrypted connections to third-party cloud LLM providers. Providers apply their own API data policies. Dutifly servers retain no files or text from these requests. Your data is never used for model training. [Data handling](https://www.dutifly.com/en/security)
 
 ## License
 
-MIT — free to copy, adapt, and use in internal finance, bookkeeping, CAS, and operations workflows.
+The MIT license allows you to copy, adapt and use these templates in your own workflows.
 
 ---
 

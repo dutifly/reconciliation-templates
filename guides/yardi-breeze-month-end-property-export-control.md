@@ -7,7 +7,7 @@ Dutifly close exercise for an eight-building portfolio. A folder with 24 downloa
 | Yardi Breeze Report Packets | Start with native grouping. Check Premier scheduled owner PDF packets for recurring owner deliveries. | Confirm edition, permissions, included reports and whether accounting also needs individual spreadsheets. |
 | Power Query | Recurring folder imports with stable file layouts | Parse report headers, group by property, period and report, then left join from the expected roster. |
 | Power Automate Desktop | Windows staff maintaining an attended download flow | Wait for download completion, log the selected building and stop on an unexpected dialog. |
-| Dutifly Desktop | Mixed Mac and Windows teams collecting individual exports across signed-in views | Complete MFA in person. Verify the recorded selector and check the downloaded header against the roster. |
+| Dutifly Desktop | Teams on Apple silicon Macs and x64 Windows PCs collecting individual exports across signed-in views | Complete MFA in person. Verify the recorded selector and check the downloaded header against the roster. |
 
 ## Which property did the file actually cover?
 
@@ -32,8 +32,8 @@ See [Yardi Breeze export options](https://www.dutifly.com/en/scenarios/yardi-bre
 
 ## Dutifly Desktop operating limits
 
-Supported hosts include macOS (Apple silicon) and Windows (x64). No card is required for the $20 trial credit, which expires after one month. Keep the host awake. A person handles login challenges.
+Dutifly Desktop is available for Windows (x64) via the Microsoft Store or direct `.exe` download and macOS (Apple silicon) via `.dmg`. No card is required for the $20 trial credit, which expires after one month. Keep the host awake. A person handles login challenges.
 
-Edits go into a local working copy of the .xlsx workbook. Export creates a separate file, leaving the original untouched on disk. Only the most recent save can be undone. Final submission waits for approval when Pause before Submit is enabled. The portal may already hold earlier Save & Continue drafts and file uploads.
+Use a local `.xlsx` working copy or save as a new file to preserve the original. Saving to the original path can overwrite it. Keep the target worksheet unprotected and specify the row IDs and writable columns. Single-step undo covers eligible edits from the immediately preceding save. Final submission waits for approval when Pause before Submit is enabled. The portal may already hold earlier Save & Continue drafts and file uploads.
 
-Local disk holds the files, working copies, isolated browser sessions, saved workflows and offline Execution Replay archives. During active runs, encrypted connections carry only the page, table or document context needed by the current step to configured cloud LLM APIs. Dutifly retains no files or text and never uses that material for model training.
+Files, isolated work browser sessions, saved workflows and replays stay on your computer. During a run, Dutifly sends required webpage, spreadsheet and attached document or PDF content for the active step over encrypted connections to third-party cloud LLM providers. Providers apply their own API data policies. Dutifly servers retain no files or text from these requests. Your data is never used for model training.

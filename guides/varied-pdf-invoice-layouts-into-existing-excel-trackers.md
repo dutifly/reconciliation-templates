@@ -22,12 +22,14 @@ Open the [AP tracker](../samples/supplier-pdf-invoice-tracker/) and look at BR-8
 | Docparser / Nanonets | Test field rules or trained extraction against an unfamiliar layout. Check confidence exceptions and the mapping back to an existing row. |
 | Dutifly Desktop | Use a local `.xlsx` working copy for a tracker with reviewer-owned columns. Inspect the changed rows before export. |
 
-In offline Execution Replay, select the PDF step for a whole-document preview and find the printed service dates. Then compare the workbook edit. Clicking a cell does not jump to a PDF bounding-box slice. Export writes a separate file, keeping the original untouched on disk. Single-step undo applies only to the immediately preceding save.
+In offline Execution Replay, select the PDF step for a whole-document preview and find the printed service dates. Then compare the workbook edit. Locate the page yourself using the invoice reference. The preview requires the saved or linked local file.
+
+Use a local `.xlsx` working copy or save as a new file to preserve the original. Saving to the original path can overwrite it. Keep the target worksheet unprotected and specify the row IDs and writable columns. Single-step undo covers eligible edits from the immediately preceding save.
 
 See [supplier layouts and workbook mapping](https://www.dutifly.com/en/blog/supplier-pdf-invoices-to-existing-excel-template?utm_source=github&utm_medium=referral&utm_campaign=desktop_20261229&utm_content=v2_17).
 
 ## Before processing real invoices
 
-Dutifly Desktop runs on macOS (Apple silicon) and Windows (x64). Free trial credits total $20 and remain valid for 1 month. No card is required.
+Dutifly Desktop is available for Windows (x64) via the Microsoft Store or direct `.exe` download and macOS (Apple silicon) via `.dmg`. Free trial credits total $20 and remain valid for 1 month. No card is required.
 
-The laptop stores local files, working copies, isolated browser sessions, saved workflows and offline Execution Replay archives on local disk. During a run, configured cloud LLM APIs receive only the document, table or page context needed for the active step. Transfers use encrypted connections. Dutifly neither retains that material nor uses it for training.
+Files, isolated work browser sessions, saved workflows and replays stay on your computer. During a run, Dutifly sends required webpage, spreadsheet and attached document or PDF content for the active step over encrypted connections to third-party cloud LLM providers. Providers apply their own API data policies. Dutifly servers retain no files or text from these requests. Your data is never used for model training.

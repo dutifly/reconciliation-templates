@@ -29,15 +29,15 @@ Watching an agent click for twenty minutes defeats the point of automation. Revi
 
 ## Workflow 1. Check the freight bill without changing the portal
 
-Sign in to the fulfillment portal through the separate work browser. Complete any 2FA and CAPTCHA prompts yourself. Dutifly edits a local `.xlsx` working copy. Export creates a new file and leaves the original untouched.
+Sign in to the fulfillment portal through the separate work browser. Complete any 2FA and CAPTCHA prompts yourself. Use a local `.xlsx` working copy or save as a new file to preserve the original. Saving to the original path can overwrite it. Keep the target worksheet unprotected and specify the row IDs and writable columns.
 
 > Match each billed shipment in `June-3PL-Freight-Bill.xlsx` to the fulfillment record by shipment ID. Flag weight differences and duplicate surcharges in the working copy. Leave portal records unchanged.
 
-Check the billed weight against the contracted divisor and rounding rules before treating a difference as an overcharge. After a run, open offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay) to step through captured webpage snapshots, switch to full previews of PDFs read during the task and compare before-and-after cell values in the working copy.
+Check the billed weight against the contracted divisor and rounding rules before treating a difference as an overcharge. In offline [Execution Replay](https://www.dutifly.com/en/docs/execution-replay), switch steps to review captured webpages and compare cell values before and after a change. Whole-PDF previews require a saved or accessible linked file.
 
 ## Workflow 2. Review a shortage claim in Amazon Vendor Central
 
-Enable **Pause before Submit** for a live review just before final submission. Cancelling, rejecting or timing out ends the run. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
+Enable **Pause before Submit** for a live review just before final submission. Rejecting or canceling stops that write. Earlier drafts saved on the server by steps such as `Save & Continue` remain there.
 
 > Match each shortage in `Disputed-POs.xlsx` to its purchase order. Draft the dispute using the delivery date from the signed bill of lading. Flag any difference between cartons and units for my review.
 
@@ -56,10 +56,12 @@ Dutifly marks unfinished runs as `incomplete`. Dutifly never automatically retri
 > **Try it with sample data**
 > - **Free 3PL DIM & Surcharge Calculator:** [Audit 139 vs. 166 DIM Divisors & Girth Cliffs](https://www.dutifly.com/tools/freight-dim-weight-surcharge-checker) *(no CSV or login, 0 bytes uploaded)*
 > - **Free FBA Inbound & Ledger Checker:** [Compare FBA Shipments vs. Inventory Ledger Detailed View](https://www.dutifly.com/tools/fba-inbound-discrepancy-checker) *(0% fee, 0 bytes uploaded)*
-> - **Live Browser Sandbox:** [Open Live Sandbox (play.dutifly.com)](https://play.dutifly.com/) *(simulated sample data, no login)*
+> - **Live Browser Sandbox:** [Open Live Sandbox (play.dutifly.com)](https://play.dutifly.com) *(simulated sample data, no login)*
 > - **Free Excel Workbook:** [Download 3PL Freight Audit (.xlsx)](../workbooks/3PL-Freight-DIM-Weight-Audit.xlsx) *(no email gate)*
-> - [Dutifly Desktop](https://www.dutifly.com/en) for macOS (Apple silicon) and Windows (x64) includes $20 in trial credit, valid for 1 month, with no card required. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
+> - [Dutifly Desktop](https://www.dutifly.com/en) is available for Windows (x64) via the Microsoft Store or direct `.exe` download and macOS (Apple silicon) via `.dmg`. The $20 trial credit lasts one month and requires no card. [Review and data settings](../README.md#using-the-templates-with-dutifly-desktop)
 
 ---
 
-*Local files, isolated browser sessions, saved workflows, and offline Execution Replays stay on disk; active desktop steps process required page and file fields over encrypted cloud LLM APIs (excluded from model training; Dutifly servers retain no files or webpage text). Originally published at [https://www.dutifly.com/en/blog/amazon-shortage-claims-3pl-invoice-audits-replay](https://www.dutifly.com/en/blog/amazon-shortage-claims-3pl-invoice-audits-replay).*
+Files, isolated work browser sessions, saved workflows and replays stay on your computer. During a run, Dutifly sends required webpage, spreadsheet and attached document or PDF content for the active step over encrypted connections to third-party cloud LLM providers. Providers apply their own API data policies. Dutifly servers retain no files or text from these requests. Your data is never used for model training.
+
+*Originally published at [https://www.dutifly.com/en/blog/amazon-shortage-claims-3pl-invoice-audits-replay](https://www.dutifly.com/en/blog/amazon-shortage-claims-3pl-invoice-audits-replay).*
